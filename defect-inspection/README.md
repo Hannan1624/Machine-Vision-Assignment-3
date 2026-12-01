@@ -284,7 +284,7 @@ Each row of the report's transistor table has its own config file. Each writes t
 | `configs/transistor_v0_baseline.yaml` | shared pipeline on the transistor (template difference + classifier) |
 | `configs/transistor_v1_parts.yaml` | part-based rules (no glare dimming, no lead joining) |
 | `configs/transistor_v2_glare.yaml` | + glare dimming |
-| `configs/transistor_v3_final.yaml` | + joining leads split by a shadow (= `config.yaml`, the main version) |
+| `config.yaml` (main) | v3: + joining leads split by a shadow (the final version) |
 | `configs/transistor_v3_supervised.yaml` | v3 measurements, an SVM trained on labelled photos decides |
 
 ```bash

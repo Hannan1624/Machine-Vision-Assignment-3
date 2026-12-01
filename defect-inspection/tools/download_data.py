@@ -18,7 +18,8 @@ What it does:
      https://www.mvtec.com/company/research/datasets/mvtec-ad . The transistor test photos are already in cache/,
      so you only need this for --train.
 
-Files that are already there are skipped, so it is safe to run again after a broken download.
+Files that are already there are skipped, so it is safe to run again after a broken download. The VisA archive
+is deleted once the photos are copied out (use --keep-archive to keep it).
 """
 import argparse
 import io
@@ -129,7 +130,7 @@ def member_key(name):
     return None
 
 
-def get_boards():
+def get_boards(keep_archive=False):
     if all((ROOT / "data" / o / f / "test").is_dir() for o, f in BOARDS.items()):
         print("Board photos: already in data/")
         return
@@ -176,7 +177,11 @@ def get_boards():
         n_train = len(list((base / "train" / "good").glob("*")))
         n_test = len(list((base / "test").rglob("*.*")))
         print(f"  {obj}: {n_train} train/good, {n_test} test photos")
-    print(f"  You can delete {tar_path} now (about 1.8 GB).")
+    if keep_archive:
+        print(f"  Kept {tar_path} (about 1.8 GB); it can be deleted.")
+    else:
+        tar_path.unlink()                     # the photos are copied out, so the 1.8 GB archive is not needed
+        print("  Deleted the downloaded archive (1.8 GB).")
 
 
 # ---------------------------------------------------------------- transistor
@@ -204,6 +209,7 @@ def main():
     ap = argparse.ArgumentParser(description="Download the board photos and PatchCore files.")
     ap.add_argument("--patchcore", action="store_true", help="only the PatchCore files")
     ap.add_argument("--boards", action="store_true", help="only the VisA board photos")
+    ap.add_argument("--keep-archive", action="store_true", help="keep the 1.8 GB VisA archive after copying")
     ap.add_argument("--transistor", metavar="PATH", help="MVTec AD transistor folder or .tar.xz to copy into data/")
     a = ap.parse_args()
     if a.transistor:
@@ -213,7 +219,7 @@ def main():
     if a.patchcore or not a.boards:
         get_patchcore()
     if a.boards or not a.patchcore:
-        get_boards()
+        get_boards(a.keep_archive)
 
 
 if __name__ == "__main__":
