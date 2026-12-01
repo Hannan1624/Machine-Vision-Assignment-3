@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .venv/
 defect-inspection/results/inspect_*
+.pytest_cache/

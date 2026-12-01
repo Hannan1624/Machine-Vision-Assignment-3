@@ -130,6 +130,16 @@ It inspects the sample photos of every object and checks that each verdict match
 (`results/per_image.csv`). `samples/transistor/good_044.png` is one of the 4 good transistors our method wrongly
 rejects, so it is listed as a known failure (useful to show in the demo).
 
+Automated tests (about 15 s, no dataset needed; board tests run once their PatchCore files are downloaded):
+
+```bash
+pip install pytest
+python -m pytest tests
+```
+
+They check the image functions (skeleton length, glare dimming, threshold), the per-object folds, reading photos
+from `cache/`, the transistor's results on its samples, and the app (including the v1 to v2 Method switch).
+
 To inspect a single photo from the command line (sample photos are in `samples/<object>/`):
 
 ```bash

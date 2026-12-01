@@ -12,3 +12,5 @@ flask>=3.0
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 torch>=2.2
 torchvision>=0.17
+# only for the automated tests (python -m pytest tests):
+pytest>=7.0
