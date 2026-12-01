@@ -16,7 +16,7 @@ and reports each defect's type, position and size in mm.
 | [`demo/`](demo/) | **Start here for the demo**: how to run the app and what to show, with screenshots |
 | [`defect-inspection/`](defect-inspection/) | The program (`main.py`), trained models, results and test photos. Full instructions in its [README](defect-inspection/README.md) |
 | [`report/`](report/) | The final report ([PDF](report/Final_Report_Machine_Vision_Assignment_3_Group_4.pdf)) |
-| [`submission/`](submission/) | The code zip we submitted on Canvas (same program as `defect-inspection/`) |
+| [`submission/`](submission/) | The zip we submitted on Canvas: the program (same as `defect-inspection/`) and the report PDF |
 | [`Group4_install_and_run.bat`](Group4_install_and_run.bat) | Windows: download, set up and start everything with one double-click |
 
 ## Quick start
