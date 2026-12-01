@@ -25,6 +25,24 @@ python -m venv .venv
 
 ## 2. Datasets
 
+**Quickest way: one command.** After installing (section 1), run from this folder:
+
+```bash
+python tools/download_data.py
+```
+
+It downloads the two PatchCore files from the GitHub release (about 840 MB) and the VisA photos from Amazon's
+official link (about 1.8 GB), and puts the PCB1 and PCB3 photos into the folders below. Files already there are
+skipped, so it can be run again if the download stops. Use `--patchcore` or `--boards` to do only one part.
+The transistor photos are already included (`cache/transistor`). The full MVTec AD transistor set is only needed for
+`--train`; download it from the MVTec site and run `python tools/download_data.py --transistor PATH`.
+
+The test photos are taken from the list in `models/splits.json`, so they are exactly the photos our results were
+measured on. The 200 train/good photos are good photos that are not test photos; they are only used by `--train`,
+and may not be the same 200 that Aroz and Adnan used, so a re-trained board can score slightly differently.
+
+**By hand:**
+
 The photos are **not** in the zip (too large); `samples/` has 7 photos per object, enough to run `--inspect` and
 the app's Metrics tab. The full datasets are public:
 

@@ -2,7 +2,8 @@
 
 ## 1. Start the app
 
-From the `defect-inspection` folder:
+From the `defect-inspection` folder. For the boards, run `python tools/download_data.py` once first
+(the transistor works without it).
 
 ```
 python main.py --gui

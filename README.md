@@ -20,18 +20,22 @@ and reports each defect's type, position and size in mm.
 ## Quick start
 
 ```
-cd defect-inspection
+git clone https://github.com/Hannan1624/Machine-Vision-Assignment-3.git
+cd Machine-Vision-Assignment-3/defect-inspection
 pip install -r requirements.txt
+python tools/download_data.py
 python main.py --gui
 ```
 
-Then open http://localhost:5000 and pick **Transistor (MVTec AD)**. The transistor test photos are included
-(`defect-inspection/cache/`), so it runs without downloading anything. On Windows you can use `setup.bat` once and
-then `run_app.bat`.
+Then open http://localhost:5000 and pick an object at the top. On Windows you can run `setup.bat` once instead of
+`pip install`, and `run_app.bat` instead of the last line.
 
-The two boards also need their PatchCore files (about 400 MB each, too big for GitHub). They are attached to the
-[Releases](../../releases) page: put them in `defect-inspection/models/visa_pcb1/patchcore.pt` and
-`defect-inspection/models/visa_pcb3/patchcore.pt`.
+`download_data.py` gets the parts that are too big for the repo: the two PatchCore files from the
+[v1.0 release](../../releases/tag/v1.0) (about 840 MB) and the board photos from the official VisA download
+(about 1.8 GB). It takes a while the first time. The transistor needs neither of these: its test photos are in
+`defect-inspection/cache/`, so `python main.py --gui` works for the transistor straight after `pip install`.
+
+The first time a board is inspected, PyTorch also downloads the pretrained WideResNet-50 weights (about 140 MB).
 
 ## Datasets
 
