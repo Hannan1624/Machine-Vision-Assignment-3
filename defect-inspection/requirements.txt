@@ -1,0 +1,14 @@
+opencv-python>=4.5
+numpy>=1.23
+scikit-learn>=1.1
+scikit-image>=0.19
+matplotlib>=3.5
+pillow>=9.0
+pyyaml>=6.0
+joblib>=1.1
+scipy>=1.8
+flask>=3.0
+# detect.method: patchcore | both (pretrained CNN features). CPU build is enough:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+torchvision>=0.17

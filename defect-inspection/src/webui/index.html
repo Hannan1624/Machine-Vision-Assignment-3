@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defect Inspection</title>
+<!-- METE 4500U - Assignment 3, Group 4. Simple front end for the Flask server in src/web.py.
+     Tab 1 runs one photo through the pipeline, tab 2 shows the cross-validation results. -->
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; margin: 0; background: #f2f2f2; color: #222; }
+  .top { background: #1f3b5a; color: white; padding: 10px 16px; }
+  .top h1 { font-size: 20px; margin: 0; }
+  .top span { font-size: 12px; color: #c8d6e5; }
+  .tabbar { background: #dcdcdc; border-bottom: 1px solid #999; padding: 0 10px; }
+  .tabbar button { font-size: 14px; padding: 8px 18px; border: 1px solid #999; border-bottom: none; background: #e9e9e9; margin-top: 6px; cursor: pointer; }
+  .tabbar button.active { background: white; font-weight: bold; position: relative; top: 1px; }
+  .page { padding: 14px 16px; }
+  .box { background: white; border: 1px solid #aaa; padding: 10px 12px; margin-bottom: 12px; }
+  .box h3 { margin: 0 0 8px; font-size: 15px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #999; padding: 4px 8px; text-align: center; }
+  th { background: #e4e4e4; }
+  td.l, th.l { text-align: left; }
+  .pass { color: #0a7a2a; font-weight: bold; }
+  .fail { color: #c01818; font-weight: bold; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+  .controls select, .controls button { font-size: 14px; padding: 3px 6px; }
+  #photo { width: 560px; max-width: 100%; border: 1px solid #666; background: black; display: block; }
+  .verdict { font-size: 28px; font-weight: bold; margin: 4px 0; }
+  .note { font-size: 12px; color: #555; }
+  .good { background: #d8f0dc; }
+  .bad { background: #f7d6d6; }
+  img.chart { max-width: 100%; border: 1px solid #ccc; }
+  @media (max-width: 700px) { .page { padding: 10px; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>Defect Inspection</h1>
+  <span>METE 4500U Assignment 3, Group 4</span>
+</div>
+
+<div class="tabbar">
+  <button id="tab1" class="active" onclick="showTab(1)">Inspect</button>
+  <button id="tab2" onclick="showTab(2)">Metrics</button>
+</div>
+
+<!-- object (and method) chooser, shared by both tabs -->
+<div class="page" style="padding-bottom:0">
+  <div class="box controls" style="margin-bottom:0">
+    Object:
+    <select id="objectList" onchange="chooseObject(this.value)"></select>
+    <span id="methodBox" style="display:none">&nbsp; Method:
+      <select id="methodList" onchange="chooseMethod(this.value)"></select></span>
+  </div>
+</div>
+
+<!-- ======================= TAB 1: INSPECT ======================= -->
+<div class="page" id="page1">
+  <div class="box controls">
+    Photo:
+    <select id="photoList"></select>
+    <button onclick="move(-1)">&lt; Prev</button>
+    <button onclick="move(1)">Next &gt;</button>
+    <button onclick="inspect()"><b>Inspect</b></button>
+    &nbsp; Show step:
+    <select id="stepList" onchange="showStep()"></select>
+    &nbsp; <label><input type="checkbox" id="showKey" onchange="inspect()"> Show answer key</label>
+    <span id="status" class="note"></span>
+  </div>
+
+  <div class="row">
+    <div class="box">
+      <h3 id="imgTitle">Image</h3>
+      <img id="photo" alt="">
+      <div id="stepText" class="note" style="max-width:520px"></div>
+      <div class="note">Green = answer key, dashed = our result.</div>
+    </div>
+
+    <div class="box" style="min-width: 320px;">
+      <h3>Result</h3>
+      <div id="result" class="note">Choose a photo and click Inspect.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= TAB 2: METRICS ======================= -->
+<div class="page" id="page2" style="display:none">
+  <div class="box">
+    <h3>Test setup</h3>
+    <div id="method" class="note"></div>
+  </div>
+
+  <div class="row">
+    <div class="box">
+      <h3>Training vs test accuracy</h3>
+      <table id="ttTable"></table>
+      <div class="note">Gap = train - test</div>
+    </div>
+    <div class="box">
+      <h3>PASS/FAIL confusion matrix (test)</h3>
+      <table id="cmTable"></table>
+      <br>
+      <table id="cmStats"></table>
+    </div>
+  </div>
+
+  <div class="box">
+    <img class="chart" src="" id="chart1" alt="train vs test chart">
+  </div>
+
+  <div class="row">
+    <div class="box">
+      <h3>Per defect type (test)</h3>
+      <table id="typeTable"></table>
+    </div>
+    <div class="box">
+      <h3>Naming confusion matrix (test, repeat 1)</h3>
+      <table id="nameTable"></table>
+      <div class="note">rows = true type, columns = predicted</div>
+    </div>
+  </div>
+
+  <div class="box">
+    <img class="chart" src="" id="chart2" alt="per type chart">
+  </div>
+</div>
+
+<script>
+let cat = null;          // object being inspected (visa_pcb1, transistor, ...), or one saved version of it
+                         //   ("transistor@v1_parts") when the object has a Method menu
+let objName = null;      // the object itself (no version)
+let tried = false;       // a photo has been inspected since the object was chosen
+let objects = [];        // every trained object, from the server
+let photos = [];         // list from the server
+let current = null;      // id of last inspected photo (for the step images)
+let metricsLoaded = false;
+
+function pct(x) { return x == null ? "-" : (x * 100).toFixed(1) + "%"; }
+
+function showTab(n) {
+  document.getElementById("page1").style.display = n == 1 ? "" : "none";
+  document.getElementById("page2").style.display = n == 2 ? "" : "none";
+  document.getElementById("tab1").className = n == 1 ? "active" : "";
+  document.getElementById("tab2").className = n == 2 ? "active" : "";
+  if (n == 2 && !metricsLoaded) loadMetrics();
+}
+
+// ---------------- tab 1 ----------------
+async function start() {
+  const obj = await (await fetch("/api/objects")).json();
+  objects = obj.objects.filter(o => o.usable && o.trained);
+  const want = location.hash.slice(1);
+  document.getElementById("objectList").innerHTML =
+    objects.map(o => `<option value="${o.name}">${o.title}</option>`).join("");
+  // start on the object in the address (#transistor), else the first one whose photos are on this computer
+  const first = objects.find(o => o.local) || objects[0];
+  await chooseObject(objects.some(o => o.name == want) ? want : first.name);
+}
+
+function stepsOf() {                    // step list of the chosen object, or of its chosen version
+  const o = objects.find(x => x.name == objName);
+  const v = (o.versions || []).find(x => x.key == cat);
+  return v ? v.steps : o.steps;
+}
+
+function fillSteps() {
+  document.getElementById("stepList").innerHTML = '<option value="0">Final result</option>' +
+    stepsOf().map((s, i) => `<option value="${i + 1}">${i + 1}. ${s.name}</option>`).join("");
+}
+
+// Method menu: switch between saved versions of the method on the SAME photo (e.g. transistor v0 .. v3)
+async function chooseMethod(key) {
+  cat = key;
+  fillSteps();
+  metricsLoaded = false;
+  if (document.getElementById("page2").style.display != "none") loadMetrics();
+  if (tried) await inspect();            // re-run the photo on screen with this version
+}
+
+async function chooseObject(name) {
+  objName = name;
+  document.getElementById("result").textContent = "Choose a photo and click Inspect.";
+  tried = false;
+  document.getElementById("photo").removeAttribute("src");
+  document.getElementById("imgTitle").textContent = "Image";
+  document.getElementById("status").textContent = "";
+  cat = name;
+  document.getElementById("objectList").value = name;
+  location.hash = name;
+  current = null;
+  metricsLoaded = false;                 // the Metrics tab follows the chosen object
+  const o = objects.find(x => x.name == name);
+  const versions = o.versions || [];
+  document.getElementById("methodBox").style.display = versions.length ? "" : "none";
+  if (versions.length) {
+    document.getElementById("methodList").innerHTML =
+      versions.map(v => `<option value="${v.key}">${v.title}</option>`).join("");
+    cat = (versions.find(v => v.default) || versions[0]).key;
+    document.getElementById("methodList").value = cat;
+  }
+  if (document.getElementById("page2").style.display != "none") loadMetrics();
+  fillSteps();
+
+  photos = await (await fetch("/api/photos/" + cat)).json();
+  photos.sort((a, b) => (a.folder + a.name).localeCompare(b.folder + b.name));
+  const list = document.getElementById("photoList");
+  let html = "", folder = null;
+  for (const p of photos) {
+    if (p.folder != folder) {
+      if (folder) html += "</optgroup>";
+      folder = p.folder;
+      html += `<optgroup label="${folder}">`;
+    }
+    html += `<option value="${p.i}">${p.folder}/${p.name}</option>`;
+  }
+  list.innerHTML = html + "</optgroup>";
+}
+
+function move(d) {
+  const list = document.getElementById("photoList");
+  list.selectedIndex = Math.min(Math.max(list.selectedIndex + d, 0), list.options.length - 1);
+  inspect();
+}
+
+async function inspect() {
+  const i = document.getElementById("photoList").value;
+  tried = true;
+  document.getElementById("status").textContent = "running...";
+  let r;
+  try {
+    const resp = await fetch(`/api/inspect/${cat}/${i}` + (document.getElementById("showKey").checked ? "?key=1" : ""));
+    r = await resp.json();
+  } catch (e) {
+    r = {error: "The server did not answer (" + e + "). Check the terminal window where the app is running."};
+  }
+  document.getElementById("status").textContent = "";
+  if (r.error) { document.getElementById("result").textContent = r.error; return; }
+  current = r;
+  document.getElementById("stepList").value = 0;
+  document.getElementById("stepText").textContent = "";
+  document.getElementById("photo").src = r.image;
+  document.getElementById("imgTitle").textContent = `Image: ${r.folder}/${r.name}`;
+
+  let h = `<div class="verdict ${r.verdict == "PASS" ? "pass" : "fail"}">${r.verdict}</div>`;
+  h += `<table>
+    <tr><td class="l">Answer key</td><td>${r.truth} (should ${r.should})</td></tr>
+    <tr><td class="l">Verdict correct?</td><td class="${r.correct ? "pass" : "fail"}">${r.correct ? "YES" : "NO"}</td></tr>
+    <tr><td class="l">Real defects in photo</td><td>${r.n_real}</td></tr>
+    <tr><td class="l">Real defects found</td><td>${r.n_found}</td></tr>
+    <tr><td class="l">Time</td><td>${r.time_ms} ms</td></tr>
+  </table><br>`;
+  if (r.defects.length) {
+    h += `<table><tr><th>#</th><th>Type</th><th>Length (mm)</th><th>Width (mm)</th><th>Area (mm&sup2;)</th><th>Spec</th><th>Real?</th>${r.defects.some(d => d.why) ? "<th>Why</th>" : ""}</tr>`;
+    r.defects.forEach((d, k) => {
+      h += `<tr><td>${k + 1}</td><td>${d.name}</td><td>${d.length_mm}</td><td>${d.width_mm}</td>
+        <td>${d.area_mm2}</td><td>${d.result || "-"}</td><td>${d.real == null ? "-" : d.real ? "yes" : "false alarm"}</td>${d.why ? `<td class="l note">${d.why}</td>` : ""}</tr>`;
+    });
+    h += "</table>";
+  } else {
+    h += "No defects reported.";
+  }
+  document.getElementById("result").innerHTML = h;
+}
+
+function showStep() {
+  if (!current) return;
+  const s = document.getElementById("stepList").value;
+  document.getElementById("photo").src = s == 0 ? current.image : `/api/step/${cat}/${current.id}/${s}`;
+  document.getElementById("stepText").textContent = s == 0 ? "" : stepsOf()[s - 1].text;
+}
+
+// ---------------- tab 2 ----------------
+async function loadMetrics() {
+  const m = await (await fetch("/api/metrics?object=" + encodeURIComponent(cat))).json();
+  if (m.error) { document.getElementById("method").textContent = m.error; return; }
+  metricsLoaded = true;
+  const tr = m.train, te = m.test;
+
+  document.getElementById("method").innerHTML = `<b>${m.label || m.object}</b>: ${m.n_photos} test photos, ` +
+    `${m.folds}-fold CV x ${m.repeats} (${m.n_test} results). ` + (m.method == "parts"
+    ? "Ranges learned from good training photos only, so train and test are the same."
+    : "Train = photos the classifier was trained on, test = unseen photos.");
+
+  const rows = [
+    ["PASS/FAIL accuracy", "pf_accuracy"],
+    ["Bad parts rejected (recall)", "bad_rejected"],
+    ["Good parts rejected", "good_wrongly_rejected"],
+    ["Defect detection rate", "detection_rate"],
+    ["Precision", "precision"],
+    ["F1 score", "f1"],
+    ["Found and named right", "found_and_named"],
+    ["Naming accuracy (of found)", "naming_accuracy"],
+    ["Blob classifier accuracy", "blob_accuracy"],
+  ];
+  let h = "<tr><th class='l'>Metric</th><th>Train</th><th>Test</th><th>Gap</th></tr>";
+  for (const [label, k] of rows) {
+    const gap = tr[k] != null && te[k] != null ? ((tr[k] - te[k]) * 100).toFixed(1) : "-";
+    h += `<tr><td class="l">${label}</td><td>${pct(tr[k])}</td><td><b>${pct(te[k])}</b></td><td>${gap}</td></tr>`;
+  }
+  document.getElementById("ttTable").innerHTML = h;
+
+  const v = te.verdicts;
+  document.getElementById("cmTable").innerHTML = `
+    <tr><th></th><th>Predicted PASS</th><th>Predicted FAIL</th></tr>
+    <tr><th>Actually good</th><td class="good">${v.correct_pass} (TN)</td><td class="bad">${v.wrongly_rejected} (FP)</td></tr>
+    <tr><th>Actually bad</th><td class="bad">${v.escaped} (FN)</td><td class="good">${v.correct_reject} (TP)</td></tr>`;
+  const TP = v.correct_reject, FP = v.wrongly_rejected, FN = v.escaped, TN = v.correct_pass;
+  const P = TP / (TP + FP), R = TP / (TP + FN);
+  document.getElementById("cmStats").innerHTML = `
+    <tr><td class="l">Accuracy (TP+TN)/N</td><td>${pct((TP + TN) / (TP + TN + FP + FN))}</td></tr>
+    <tr><td class="l">Precision TP/(TP+FP)</td><td>${pct(P)}</td></tr>
+    <tr><td class="l">Recall TP/(TP+FN)</td><td>${pct(R)}</td></tr>
+    <tr><td class="l">F1</td><td>${pct(2 * P * R / (P + R))}</td></tr>`;
+
+  h = "<tr><th class='l'>Type</th><th>Real</th><th>Found</th><th>Named right</th><th>Detection (train)</th><th>Detection (test)</th><th>Found+named (test)</th></tr>";
+  for (const [t, p] of Object.entries(te.per_type)) {
+    h += `<tr><td class="l">${t}</td><td>${p.real}</td><td>${p.caught}</td><td>${p.right_name}</td>
+      <td>${pct(tr.per_type[t].detection_rate)}</td><td><b>${pct(p.detection_rate)}</b></td><td>${pct(p.found_and_named)}</td></tr>`;
+  }
+  const sb = te.scoreboard;
+  h += `<tr><th class="l">Total</th><th>${sb.real}</th><th>${sb.caught}</th><th>${sb.caught - sb.wrong_name}</th>
+    <th>${pct(tr.detection_rate)}</th><th>${pct(te.detection_rate)}</th><th>${pct(te.found_and_named)}</th></tr>`;
+  document.getElementById("typeTable").innerHTML = h;
+
+  const names = m.types.filter(t => t != "combined");
+  h = "<tr><th></th>" + names.map(t => `<th>${t}</th>`).join("") + "</tr>";
+  for (const [truth, row] of m.confusion) {
+    if (truth == "combined") continue;
+    h += `<tr><th class="l">${truth}</th>` + names.map(t =>
+      `<td class="${row[t] && t == truth ? "good" : row[t] ? "bad" : ""}">${row[t]}</td>`).join("") + "</tr>";
+  }
+  document.getElementById("nameTable").innerHTML = h;
+
+  const t = "&t=" + Date.now();          // always fetch fresh charts (no browser cache)
+  document.getElementById("chart1").src = "/api/chart/traintest.png?object=" + encodeURIComponent(cat) + t;
+  document.getElementById("chart2").src = "/api/chart/pertype.png?object=" + encodeURIComponent(cat) + t;
+}
+
+start();
+</script>
+</body>
+</html>

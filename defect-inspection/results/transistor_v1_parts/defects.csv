@@ -1,0 +1,47 @@
+image,split,type,confidence,length_mm,width_mm,area_mm2,x_mm,y_mm,result,outcome,true_type,true_length_mm,why
+transistor/cut_lead/000.png,rep0,misplaced,1.0,7.207,3.821,27.5382,5.27,4.68,reject,false alarm,,,body_cy 5.27 mm (normal 2.34..5.07)
+transistor/cut_lead/001.png,rep0,bent_lead,1.0,1.531,0.327,0.501,7.2,7.84,reject,caught,cut_lead,2.821,lead 3: lead2_tip_dx 1.48 mm (normal 1.97..3.09)
+transistor/damaged_case/008.png,rep0,damaged_case,1.0,2.111,0.836,1.7653,4.64,3.16,reject,caught,damaged_case,3.609,surface changed over 4003 px (good photos up to 3262 px)
+transistor/damaged_case/008.png,rep0,cut_lead,1.0,2.003,0.342,0.6844,5.19,7.88,reject,false alarm,,,lead 2 not found
+transistor/good/042.png,rep0,bent_lead,1.0,1.434,0.367,0.5261,3.39,7.77,reject,false alarm,,,lead 1: lead0_length 0.87 mm (normal 1.09..3.93); lead0_tip_dx -1.13 mm (normal -2.93..-1.92); lead0_direction 15.26 deg (normal -47.65..-16.13)
+transistor/good/044.png,rep0,bent_lead,1.0,1.756,0.329,0.5777,3.98,8.01,reject,false alarm,,,lead 1: lead0_length 0.53 mm (normal 1.09..3.93); lead0_tip_dx -1.17 mm (normal -2.93..-1.92); lead0_direction 28.61 deg (normal -47.65..-16.13)
+transistor/good/044.png,rep0,bent_lead,1.0,1.839,0.282,0.5182,7.55,8.04,reject,false alarm,,,lead 3: lead2_width 0.19 mm (normal 0.21..0.46); lead2_tip_dx 1.35 mm (normal 1.97..3.09)
+transistor/misplaced/004.png,rep0,misplaced,1.0,8.525,3.806,32.4461,5.23,5.25,reject,caught,misplaced,9.59,body_cy 6.86 mm (normal 2.34..5.07); leads are above the body (part turned around)
+transistor/misplaced/008.png,rep0,misplaced,1.0,9.556,3.59,34.3076,6.45,5.24,reject,caught,misplaced,10.112,body_cx 8.00 mm (normal 4.77..6.02); body_cy 6.86 mm (normal 2.34..5.07); body_angle 19.83 deg (normal -3.39..3.39); leads are above the body (part turned around)
+transistor/bent_lead/005.png,rep0,cut_lead,1.0,2.105,0.37,0.7779,3.91,7.3,reject,false alarm,,,lead 1 not found
+transistor/bent_lead/008.png,rep0,bent_lead,1.0,2.87,0.305,0.8741,4.21,8.25,reject,extra on real defect,,,lead 1 merged with a neighbour
+transistor/bent_lead/008.png,rep0,cut_lead,1.0,2.003,0.342,0.6844,5.44,7.37,reject,caught,bent_lead,3.887,lead 2 not found
+transistor/cut_lead/004.png,rep0,bent_lead,1.0,1.519,0.343,0.5217,5.14,7.33,reject,extra on real defect,,,lead 2: lead1_direction 39.56 deg (normal -16.86..27.04)
+transistor/cut_lead/004.png,rep0,cut_lead,1.0,1.659,0.346,0.5742,6.91,7.22,reject,caught,cut_lead,3.45,lead 3: lead2_length 0.73 mm (normal 0.93..4.21); lead2_tip_dx 1.70 mm (normal 1.97..3.09)
+transistor/cut_lead/009.png,rep0,bent_lead,1.0,1.684,0.254,0.4273,5.71,7.33,reject,caught,cut_lead,3.229,lead 2: lead1_direction 30.47 deg (normal -16.86..27.04)
+transistor/damaged_case/001.png,rep0,damaged_case,1.0,0.517,0.105,0.0542,4.13,3.44,reject,extra on real defect,,,body_area 14.38 mm2 (normal 15.87..21.43); body_height 3.44 mm (normal 3.98..4.65)
+transistor/damaged_case/001.png,rep0,bent_lead,1.0,2.585,0.326,0.8432,5.42,8.05,reject,false alarm,,,lead 2: lead1_direction 45.00 deg (normal -16.86..27.04)
+transistor/misplaced/001.png,rep0,misplaced,1.0,6.656,4.576,30.4555,6.19,4.21,reject,caught,misplaced,9.172,body_cx 7.05 mm (normal 4.77..6.02); body_angle 6.67 deg (normal -3.39..3.39)
+transistor/misplaced/003.png,rep0,misplaced,1.0,6.005,3.428,20.5854,5.41,4.03,reject,caught,misplaced,9.249,no transistor body found
+transistor/bent_lead/002.png,rep0,cut_lead,1.0,2.105,0.37,0.7779,3.67,7.74,reject,false alarm,,,lead 1 not found
+transistor/bent_lead/007.png,rep0,cut_lead,1.0,2.139,0.354,0.7581,7.25,7.69,reject,extra on real defect,,,lead 3 not found
+transistor/cut_lead/003.png,rep0,cut_lead,1.0,2.105,0.37,0.7779,3.4,7.78,reject,caught,cut_lead,3.033,lead 1 not found
+transistor/cut_lead/005.png,rep0,bent_lead,1.0,0.461,0.255,0.1177,7.6,8.02,reject,extra on real defect,,,lead 3: lead2_tip_dx 1.83 mm (normal 1.97..3.09)
+transistor/damaged_case/005.png,rep0,bent_lead,1.0,1.554,0.345,0.5358,5.27,7.71,reject,false alarm,,,lead 2: lead1_length 0.15 mm (normal 0.37..4.28); lead1_width 0.97 mm (normal 0.10..0.54); lead1_direction 46.74 deg (normal -16.86..27.04)
+transistor/damaged_case/009.png,rep0,damaged_case,1.0,1.853,0.232,0.4309,5.45,2.69,reject,extra on real defect,,,body_area 15.29 mm2 (normal 15.87..21.43)
+transistor/good/018.png,rep0,bent_lead,1.0,0.465,0.191,0.0886,3.36,8.16,reject,false alarm,,,lead 1: lead0_width 0.16 mm (normal 0.23..0.47)
+transistor/misplaced/000.png,rep0,misplaced,1.0,6.769,4.01,27.1427,5.0,4.38,reject,caught,misplaced,9.61,body_cx 4.56 mm (normal 4.77..6.02)
+transistor/misplaced/009.png,rep0,misplaced,1.0,7.143,4.086,29.181,4.8,3.9,reject,caught,misplaced,9.279,body_cx 3.56 mm (normal 4.77..6.02); body_angle -11.98 deg (normal -3.39..3.39)
+transistor/bent_lead/004.png,rep0,misplaced,1.0,7.496,3.455,25.9004,5.53,4.56,reject,caught,bent_lead,1.242,body_angle 3.73 deg (normal -3.39..3.39)
+transistor/bent_lead/009.png,rep0,bent_lead,1.0,4.299,0.173,0.7448,3.25,8.74,reject,caught,bent_lead,1.204,lead 1: lead0_length 5.06 mm (normal 1.09..3.93); lead0_width 0.22 mm (normal 0.23..0.47); lead0_tip_dx -3.19 mm (normal -2.93..-1.92)
+transistor/bent_lead/009.png,rep0,bent_lead,1.0,1.755,0.284,0.4979,5.77,8.1,reject,false alarm,,,lead 2: lead1_direction 27.55 deg (normal -16.86..27.04)
+transistor/bent_lead/009.png,rep0,bent_lead,1.0,4.379,0.179,0.7837,7.7,9.22,reject,caught,bent_lead,1.836,lead 3: lead2_length 4.66 mm (normal 0.93..4.21)
+transistor/cut_lead/006.png,rep0,bent_lead,1.0,2.021,0.285,0.5764,3.48,8.03,reject,caught,cut_lead,2.763,lead 1: lead0_length 0.58 mm (normal 1.09..3.93); lead0_tip_dx -0.94 mm (normal -2.93..-1.92); lead0_direction 31.33 deg (normal -47.65..-16.13)
+transistor/cut_lead/008.png,rep0,cut_lead,1.0,2.139,0.354,0.7581,6.85,7.02,reject,caught,cut_lead,3.802,lead 3 not found
+transistor/damaged_case/003.png,rep0,bent_lead,1.0,1.578,0.314,0.4957,5.4,7.94,reject,false alarm,,,lead 2: lead1_direction 27.55 deg (normal -16.86..27.04)
+transistor/damaged_case/003.png,rep0,bent_lead,1.0,0.27,0.126,0.034,7.63,8.36,reject,false alarm,,,lead 3: lead2_width 0.16 mm (normal 0.21..0.46)
+transistor/misplaced/002.png,rep0,misplaced,1.0,6.005,3.428,20.5854,5.41,4.03,reject,caught,misplaced,9.26,no transistor body found
+transistor/misplaced/007.png,rep0,misplaced,1.0,7.53,4.463,33.6077,4.38,4.49,reject,caught,misplaced,9.373,body_cx 2.94 mm (normal 4.77..6.02); body_angle -45.00 deg (normal -3.39..3.39)
+transistor/bent_lead/000.png,rep0,bent_lead,1.0,3.744,0.231,0.8639,2.87,8.68,reject,caught,bent_lead,1.404,lead 1: lead0_length 5.42 mm (normal 1.09..3.93); lead0_tip_dx -2.95 mm (normal -2.93..-1.92)
+transistor/bent_lead/006.png,rep0,cut_lead,1.0,2.105,0.37,0.7779,3.86,8.07,reject,extra on real defect,,,lead 1 not found
+transistor/bent_lead/006.png,rep0,bent_lead,1.0,4.565,0.311,1.4183,5.29,8.97,reject,caught,bent_lead,4.733,lead 2 merged with a neighbour
+transistor/cut_lead/002.png,rep0,bent_lead,1.0,2.122,0.199,0.4216,3.46,7.53,reject,false alarm,,,lead 1: lead0_tip_dx -1.88 mm (normal -2.93..-1.92)
+transistor/damaged_case/004.png,rep0,bent_lead,1.0,1.693,0.344,0.583,3.65,8.19,reject,false alarm,,,lead 1: lead0_length 0.51 mm (normal 1.09..3.93); lead0_tip_dx -1.16 mm (normal -2.93..-1.92); lead0_direction 27.76 deg (normal -47.65..-16.13)
+transistor/damaged_case/004.png,rep0,bent_lead,1.0,1.416,0.343,0.486,5.41,8.36,reject,false alarm,,,lead 2: lead1_direction 37.69 deg (normal -16.86..27.04)
+transistor/misplaced/005.png,rep0,misplaced,1.0,8.394,4.118,34.5647,5.41,5.36,reject,caught,misplaced,9.647,body_cy 6.83 mm (normal 2.34..5.07); leads are above the body (part turned around)
+transistor/misplaced/006.png,rep0,misplaced,1.0,7.255,3.524,25.567,5.51,3.8,reject,caught,misplaced,9.543,body_angle -3.43 deg (normal -3.39..3.39)

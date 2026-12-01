@@ -1,0 +1,7 @@
+data/
+data_synthetic/
+models/*/patchcore.pt
+results/inspect_*
+__pycache__/
+*.pyc
+.venv/

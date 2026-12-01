@@ -1,0 +1,61 @@
+Cross-validation: 200 labelled images, 5 folds x 2 repeats
+  [visa_pcb3] reusing existing template.npz + patchcore.pt
+  [visa_pcb3] settings (fixed in config.yaml): k_sigma=5, hysteresis_low=1.0, open_ksize=3, min_area_px=80, close_ksize=11, k=5, presence_k=6, pc_threshold=2.7
+    steps 1-8: 20/200 images  (37 s)
+    steps 1-8: 40/200 images  (82 s)
+    steps 1-8: 60/200 images  (128 s)
+    steps 1-8: 80/200 images  (173 s)
+    steps 1-8: 100/200 images  (219 s)
+    steps 1-8: 120/200 images  (265 s)
+    steps 1-8: 140/200 images  (311 s)
+    steps 1-8: 160/200 images  (356 s)
+    steps 1-8: 180/200 images  (432 s)
+    steps 1-8: 200/200 images  (491 s)
+  [visa_pcb3] classifier: svm (shape+strength) trained on 213 blobs {'bent': 22, 'melt': 37, 'missing': 13, 'noise': 120, 'scratch': 21}
+Training finished. Run `python main.py --evaluate` for the cross-validated scores.
+Cross-validation: 200 images, 5 folds x 2 repeat(s)
+    steps 1-8: 20/200 images  (37 s)
+    steps 1-8: 40/200 images  (77 s)
+    steps 1-8: 60/200 images  (123 s)
+    steps 1-8: 80/200 images  (169 s)
+    steps 1-8: 100/200 images  (212 s)
+    steps 1-8: 120/200 images  (257 s)
+    steps 1-8: 140/200 images  (650 s)
+    steps 1-8: 160/200 images  (698 s)
+    steps 1-8: 180/200 images  (778 s)
+    steps 1-8: 200/200 images  (1358 s)
+
+=== TRAIN (images the classifier was fitted on, pooled over folds) ===
+
+  Real defects 1272 | caught 801 | missed 471 | false alarms 123 | wrong name 24
+  Detection rate 63.0% (coverage; IoU rule 54.7%) | precision 86.7% | F1 73.0%
+  Naming 96.8% of the found defects | found AND named right 64.4% of all real defects (combined photos not counted)
+  Length error 3.3 mm (38.9%) | 6789.5 ms/image
+  Verdicts: accuracy 96.3% | escapes 59 | wrong rejects 0
+  Bad parts rejected for the right reason (a real defect found where it is): 725/800 (90.6%)   [match rule: coverage]
+    rep0 : bad caught 370/400 | good passed 400/400
+    rep1 : bad caught 371/400 | good passed 400/400
+  By folder: bent 152/152 FAIL | combined 48/56 FAIL | good 0/800 FAIL | melt 269/304 FAIL | missing 112/128 FAIL | scratch 160/160 FAIL
+  Saved C:\Users\Adnan\Downloads\Manufacturing Defect Tracker - Assignment 3, Group 4 (2)\Manufacturing Defect Tracker - Assignment 3, Group 4\defect-inspection\results/metrics.json, per_image.csv, defects.csv and figures/
+
+=== TEST (held-out folds, never seen by the classifier) ===
+
+  Real defects 318 | caught 200 | missed 118 | false alarms 34 | wrong name 43
+  Detection rate 62.9% (coverage; IoU rule 54.7%) | precision 85.5% | F1 72.5%
+  Naming 76.9% of the found defects | found AND named right 51.1% of all real defects (combined photos not counted)
+  Length error 3.305 mm (39.0%) | 6789.5 ms/image
+  Verdicts: accuracy 96.5% | escapes 14 | wrong rejects 0
+  Bad parts rejected for the right reason (a real defect found where it is): 182/200 (91.0%)   [match rule: coverage]
+    rep0 : bad caught 93/100 | good passed 100/100
+    rep1 : bad caught 93/100 | good passed 100/100
+  By folder: bent 38/38 FAIL | combined 12/14 FAIL | good 0/200 FAIL | melt 68/76 FAIL | missing 28/32 FAIL | scratch 40/40 FAIL
+  Saved C:\Users\Adnan\Downloads\Manufacturing Defect Tracker - Assignment 3, Group 4 (2)\Manufacturing Defect Tracker - Assignment 3, Group 4\defect-inspection\results/metrics.json, per_image.csv, defects.csv and figures/
+
+                              TRAIN     TEST
+  Defects detected             63.0%    62.9%
+  Found AND named right        64.4%    51.1%
+  Detected (nameable types)    66.5%    66.4%
+  Precision                    86.7%    85.5%
+  Detected - every speck       46.9%    46.8%
+  Bad boards rejected          92.6%    93.0%
+  Good boards wrongly rejected   0.0%     0.0%

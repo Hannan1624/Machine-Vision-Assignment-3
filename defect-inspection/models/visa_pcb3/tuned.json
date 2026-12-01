@@ -1,0 +1,35 @@
+{
+  "chosen": {
+    "k_sigma": 5,
+    "hysteresis_low": 1.0,
+    "open_ksize": 3,
+    "min_area_px": 80,
+    "close_ksize": 11,
+    "k": 5,
+    "presence_k": 6,
+    "pc_threshold": 2.7
+  },
+  "classifier": {
+    "model": "svm",
+    "k": 5,
+    "C": 1.0,
+    "features": "shape+strength",
+    "train_blobs": {
+      "bent": 22,
+      "melt": 37,
+      "missing": 13,
+      "noise": 120,
+      "scratch": 21
+    },
+    "namer": {
+      "model": "svm",
+      "C": 10.0,
+      "features": "shape+strength+location"
+    },
+    "train_blob_accuracy_defect_or_noise": 0.939
+  },
+  "knn": {
+    "k": 5,
+    "k_table": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "chosen": {
+    "k_sigma": 3,
+    "hysteresis_low": 0.5,
+    "open_ksize": 3,
+    "min_area_px": 20,
+    "close_ksize": 5,
+    "k": 5,
+    "presence_k": 5,
+    "pc_threshold": 2.45
+  },
+  "classifier": {
+    "model": "svm (per photo, part measurements)",
+    "k": 5,
+    "C": 1.0,
+    "features": "shape+strength",
+    "train_blobs": {
+      "bent_lead": 10,
+      "cut_lead": 10,
+      "damaged_case": 10,
+      "good": 60,
+      "misplaced": 10
+    },
+    "namer": {
+      "model": "svm",
+      "C": 10.0,
+      "features": "shape+strength+location"
+    },
+    "train_photo_accuracy": 0.9
+  },
+  "knn": {
+    "k": 5,
+    "k_table": []
+  }
+}

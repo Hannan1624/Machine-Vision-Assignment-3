@@ -1,0 +1,335 @@
+# ---------------------------------------------------------------------------
+# Defect inspection settings.
+# Nothing here is adjusted while the program runs. Values marked "tuned" are
+# picked automatically on the VALIDATION images by `python main.py --train`
+# (from the *_candidates lists) and frozen in models/<category>/tuned.json.
+# ---------------------------------------------------------------------------
+data_root: data            # data/visa_pcb1/pcb1, data/visa_pcb3/pcb3, data/transistor
+models_dir: models         # golden templates, tuned settings, kNN models
+results_dir: results       # metrics + figures written by --evaluate
+cache_dir: cache           # 512x512 copies of the test photos (tools/make_cache.py), used when data/ is missing
+image_size: 512            # every image is resized to this (step 1)
+seed: 42                   # makes the random split reproducible
+
+split:
+  method: cv               # cv = k-fold cross-validation over ALL 200 labelled photos: every photo is a TEST photo
+  folds: 5                 #   once per repeat (classifier trained on the other 4 folds), and TRAIN scores are kept
+  repeats: 2               #   next to TEST scores to show over/under-fitting. (split = the old fixed 70/15/15 split,
+  train: 0.7               #   whose 15-bad-photo test set moved ~7% per photo)
+  val: 0.15
+  test: 0.15
+
+categories:
+  # Only VisA PCB1 is used (capsule, bottle and tile were removed from data/).
+  # The other categories' old models are still in models/ but are not used.
+  visa_pcb1:               # VisA PCB1 (data/visa_pcb1/pcb1), 1404x1070 photos squashed to 512x512
+    title: Ultrasonic board (VisA PCB1) # name shown in the app
+    mm_per_px: 0.05        # ASSUMPTION: VisA gives no scale
+    detect:
+      method: both         # classical threshold OR PatchCore (see patchcore: below); measured on train+val:
+                           #   classical 51% defects found / PatchCore 57% / both 69%, same 97% good parts passed
+      # Fixed settings, chosen by nested cross-validation (5 folds x 2, settings re-chosen inside every fold
+      # from k 4/5/6, PatchCore 2.2-2.6, min area 20-80, PatchCore min area 30-150, closing 5/11): this
+      # combination was picked most often and the only one with 0 escapes in every fold it was picked in.
+      k_sigma: 5
+      hysteresis_low: 1.0
+      open_ksize: 3
+      min_area_px: 40
+      close_ksize: 5
+      k_sigma_candidates: [5]
+      hysteresis_low_candidates: [1.0]
+      open_ksize_candidates: [3]
+      min_area_px_candidates: [40]
+      close_ksize_candidates: [5]
+    edges:
+      enabled: false       # tried: on train+val it added false alarms (PASS/FAIL 92.5% -> 84.9%); presence check covers missing parts
+    presence:
+      enabled: true
+      components:          # [x0, y0, x1, y1] in template pixels (template is pins-up)
+        transducer_left: [84, 176, 212, 344]
+        transducer_right: [283, 179, 412, 347]
+        crystal: [204, 306, 288, 352]
+        pin_1: [209, 88, 227, 154]
+        pin_2: [229, 88, 247, 154]
+        pin_3: [249, 88, 267, 154]
+        pin_4: [268, 88, 286, 154]
+      bendable: [pin_1, pin_2, pin_3, pin_4]
+      k: 6                 # flagged = match > 6 spreads below good parts (cross-validation, 4/5/6/8 tried)
+      k_candidates: [6]
+      adopt_px: 10         # a blob within 10 px of a pin that is gone / bent IS that pin and takes its label
+                           #   (a bent pin is a bright line beside its box, which the classifier called "scratch");
+                           #   cross-validated: found + named right +2 points, no extra false alarms
+    report:
+      min_width_mm: 0.2    # thin lines = glare on transducer rims / pin edges (cross-validation: 0 / 0.2 / 0.3 tried)
+    classifier:            # step 9 (cross-validated: kNN k 3/5/9/15 and SVM C 0.3/1/3/10, three feature sets)
+      model: svm           # SVM (RBF, balanced classes): same naming as the best kNN, but no defect slipped through
+      C: 1.0               #   as "noise" (escapes 0 vs 1-3 for kNN) and train/test naming within ~3 points
+      features: shape+strength   # shape + PatchCore score, peak difference, brighter/darker than golden
+      namer:               # two-stage step 9: the SVM above only decides defect-or-noise; this one (trained on
+        model: svm         #   defect blobs only) decides WHICH defect, and may use where on the board it is.
+        C: 10.0            #   Cross-validated: found + named right 65.5% -> 70.2%, escapes unchanged (1/200).
+        features: shape+strength+location   # (location in the defect-or-noise step: 5-7 escapes / 200)
+    defects:               # VisA folder name -> our defect class (all five folders are used)
+      scratch: scratch
+      bent: bent
+      melt: melt
+      missing: missing
+      combined: combined   # several types at once: scored for PASS/FAIL + detection, not used for naming
+
+  visa_pcb3:               # VisA PCB3 (data/visa_pcb3/pcb3), 1562x960 photos squashed to 512x512
+    title: Infrared board (VisA PCB3) # name shown in the app
+    mm_per_px: 0.1         # ASSUMPTION: VisA gives no scale. Rough estimate from a ~31 mm long module spanning
+                           #   ~240 px of the 512 image (the squash is not square, so this is approximate)
+    detect:
+      method: both         # classical threshold OR PatchCore (see patchcore: below)
+      # Tuned on PCB3 by NESTED cross-validation (5 folds x 2; in every fold the setting was re-chosen from
+      # 96 candidates - k 4/5/6/8, PatchCore 2.2/2.45/2.7/3.0, min area 20/40/80, closing 5/11 - using only
+      # that fold's training photos, then scored on its unseen test photos). PatchCore 2.7 was chosen in 9
+      # of 10 folds; this combination was chosen most often. Honest (nested) estimate of the whole procedure:
+      # PASS/FAIL 94.3% (PCB1 settings: 94.0%). Plain CV of this fixed setting reads higher (~96%) because
+      # it was picked as the best of 96.
+      k_sigma: 5
+      hysteresis_low: 1.0
+      open_ksize: 3
+      min_area_px: 80
+      close_ksize: 11
+      k_sigma_candidates: [5]
+      hysteresis_low_candidates: [1.0]
+      open_ksize_candidates: [3]
+      min_area_px_candidates: [80]
+      close_ksize_candidates: [11]
+    patchcore:
+      threshold: 2.7       # tuned on PCB3 (see above); PCB1 used 2.45
+      # Tried: memory bank of all 200 good boards (bank_images: 0) with the threshold re-tuned. Nested CV
+      # PASS/FAIL 94.8% vs 95.3% for this 100-board bank: no gain, 40% slower, so kept at 100.
+      # Tried: low_threshold (hysteresis) 2.45 / 2.2: naming 76.9% -> 84.3% but one missing-part board per repeat
+      #   then passed (PASS/FAIL 96.5% -> 96.3%), and melt / combined barely changed, so not used.
+      threshold_candidates: [2.7]
+    edges:
+      enabled: false       # tried: on train+val it added false alarms (PASS/FAIL 92.5% -> 84.9%); presence check covers missing parts
+    presence:
+      enabled: true
+      # Only the FIXED parts (11 SMD parts, chip, header) are checked. Tried and dropped (5-fold x 2 CV):
+      #  - the 3 header pins, IR LED and photodiode: when one leaves its box, the box alone cannot tell
+      #    bent from missing (neither the PCB1 "pin base still there" test nor a "reappears next to the box"
+      #    test worked), and the step-9 classifier already names them well (bent 35/40 named right)
+      #  - the potentiometer: its adjustment screw is turned differently on every board, so it varies a lot
+      #    between good parts (2 good boards wrongly failed with it in)
+      # Original boxes for those parts, for reference:
+      #   pin_1 [74,213,128,233]  pin_2 [74,244,128,264]  pin_3 [74,277,128,297]
+      #   potentiometer [213,245,276,341]  ir_led [330,179,426,251]  photodiode [330,258,426,334]
+      components:          # [x0, y0, x1, y1] in template pixels (512x512, header pins on the left).
+                           #   Placed on the visible parts of the golden template.
+        header: [127, 202, 147, 300]        # black plastic pin header
+        led_top: [160, 190, 193, 223]       # SMD indicator LEDs
+        led_bottom: [160, 285, 193, 318]
+        r102_top: [197, 197, 216, 238]      # SMD resistors "102"
+        r102_bottom: [197, 270, 216, 312]
+        lm393: [213, 176, 276, 238]         # comparator chip
+        r101: [277, 176, 308, 205]          # resistor / capacitor column
+        r103_a: [277, 208, 308, 237]
+        r103_b: [277, 240, 308, 269]
+        cap_1: [277, 271, 308, 301]
+        cap_2: [277, 303, 308, 334]
+      bendable: []
+      k: 6                 # flagged = match > 6 spreads below good parts (value from PCB1, not re-tuned)
+      k_candidates: [6]
+      strong_z: 6          # flagged = GONE (reported as "missing"). A missing SMD part leaves its solder pads,
+                           #   so its match only falls 6-8 spreads, never the default 10 (missing boards caught
+                           #   20 -> 26 of 32 in CV; cost: a melt ON a part is now named "missing", still a FAIL)
+      weak_sure: false     # (only matters if strong_z > k) blobs on weakly flagged parts may still be noise
+      name_blobs_on_parts: true   # a flagged part WITH a defect blob on it is usually still there (melt / scratch
+                           #   on it): the classifier names the blob instead of calling the part "missing". A flagged
+                           #   part with nothing on it is still "missing". CV on/off: naming 66.5% -> 76.9%,
+                           #   PASS/FAIL 96.3% -> 96.5%, missing boards 28/32 either way, 0 good boards failed.
+      adopt_px: 10         # a blob within 10 px of a pin that is gone / bent IS that pin and takes its label
+    report:
+      min_width_mm: 0.2    # thin lines = glare on edges (value from PCB1; check on PCB3)
+    classifier:            # step 9 (cross-validated: kNN k 3/5/9/15 and SVM C 0.3/1/3/10, three feature sets)
+      model: svm           # SVM (RBF, balanced classes): same naming as the best kNN, but no defect slipped through
+      C: 1.0               #   as "noise" (escapes 0 vs 1-3 for kNN) and train/test naming within ~3 points
+      features: shape+strength   # shape + PatchCore score, peak difference, brighter/darker than golden
+      namer:               # two-stage step 9: the SVM above only decides defect-or-noise; this one (trained on
+        model: svm         #   defect blobs only) decides WHICH defect, and may use where on the board it is.
+        C: 10.0            #   Cross-validated: found + named right 65.5% -> 70.2%, escapes unchanged (1/200).
+        features: shape+strength+location   # (location in the defect-or-noise step: 5-7 escapes / 200)
+    defects:               # VisA folder name -> our defect class (all five folders are used)
+      scratch: scratch
+      bent: bent
+      melt: melt
+      missing: missing
+      combined: combined   # several types at once: scored for PASS/FAIL + detection, not used for naming
+
+  transistor:              # MVTec AD transistor (data/transistor), 1024x1024 photos resized to 512x512
+    title: Transistor (MVTec AD)   # name shown in the app
+    versions:              # optional "Method" menu in the app: switch between the saved versions of this object's
+                           #   method on the same photo (each is a full config in configs/ with its own saved
+                           #   model and results). The entry without "config" is this config (the default).
+      - {name: v0_baseline,   title: "v0: shared pipeline (40%)",            config: configs/transistor_v0_baseline.yaml}
+      - {name: v1_parts,      title: "v1: part-based rules (90%)",           config: configs/transistor_v1_parts.yaml}
+      - {name: v2_glare,      title: "v2: + glare dimming (92%)",            config: configs/transistor_v2_glare.yaml}
+      - {name: v3_final,      title: "v3: + lead joining, final (93%)",      default: true}
+      - {name: v3_supervised, title: "v3 SVM: trained on labels (90%)",      config: configs/transistor_v3_supervised.yaml}
+    mm_per_px: 0.021       # calibrated: TO-92 body is ~4.8 mm wide (package standard) and measures ~225 px
+                           #   at 512 px (median of 20 good photos)
+    detect:
+      method: classical    # baseline: |image - golden| only (PatchCore = "both" needs PyTorch)
+      k_sigma: 3           # baseline = the global defaults below, NOT tuned on transistor photos
+      hysteresis_low: 0.5
+      open_ksize: 3
+      min_area_px: 20
+      close_ksize: 5
+    parts:
+      enabled: true        # part-based geometric inspection (src/parts.py); false = the shared baseline
+      supervised: false    # true = SVM on the measurements, trained on labelled photos; false = rules only
+    presence:
+      enabled: false       # no component boxes drawn for the transistor yet
+    report:
+      min_width_mm: 0.0
+    classifier:            # same two-stage step 9 as visa_pcb1
+      model: svm
+      C: 1.0
+      features: shape+strength
+      namer:
+        model: svm
+        C: 10.0
+        features: shape+strength+location
+    defects:               # MVTec folder name -> our defect class
+      bent_lead: bent_lead
+      cut_lead: cut_lead
+      damaged_case: damaged_case
+      misplaced: misplaced
+
+template:                  # Phase A: golden template from train/good
+  n_good_images: 0         # how many good parts are averaged (0 = all of train/good, ~200 per object)
+  min_std: 2.0             # floor for the "normal spread" map (grey levels)
+  std_blur: 5              # smooth the spread map (odd number, 0 = off)
+
+preprocess:
+  contrast: stretch        # step 2: stretch | equalize | none  (equalize amplifies noise on flat backgrounds)
+  median_ksize: 3          # step 3: median filter size (odd)
+
+align:                     # step 4: SIFT + RANSAC
+  enabled: true
+  sift_contrast: 0.01      # SIFT keypoint contrast threshold (OpenCV default 0.04 finds too few points on smooth parts)
+  ratio_test: 0.8          # Lowe ratio test for SIFT matches
+  ransac_px: 3.0           # a pair "agrees" if it lands within this many px
+  min_inliers: 8           # fewer than this -> alignment flagged as failed
+  max_scale_change: 0.1    # reject a RANSAC answer that zooms more than 10 % (camera distance is fixed)
+  max_rotation_deg: 180    # reject bigger rotations (can be lowered per category)
+
+detect:                    # steps 5-7
+  method: classical                    # classical = |image - golden| + threshold | patchcore | both (OR of the two)
+  tune_on: train+val                   # images used to pick the thresholds below: val | train+val
+  tune_for: verdict                    # verdict = best PASS/FAIL accuracy | f1 = best blob match with answer key
+  k_sigma: 3.0                         # default; tuned
+  k_sigma_candidates: [2.5, 3, 4, 5, 6, 8]
+  abs_min_diff: 20                     # a difference must also exceed this
+  hysteresis_low: 0.5                  # low cut-off = this x the high one (k_sigma x spread); 1 = no hysteresis
+  hysteresis_low_candidates: [0.4, 0.6, 0.8, 1.0]   # tuned together with k_sigma (1.0 = plain threshold)
+  open_ksize: 3                        # default; tuned (0 = no opening)
+  open_ksize_candidates: [0, 3]
+  close_ksize: 5                       # default; tuned
+  close_ksize_candidates: [5, 11, 21]  # bigger closing joins the pieces of one broken-up defect
+  min_area_px: 20                      # default; tuned
+  min_area_px_candidates: [10, 20, 40, 80, 150]
+  border_margin_px: 8                  # ignore pixels this close to the warped border
+
+patchcore:                 # steps 5b/6b (detect.method patchcore | both): deep-feature anomaly map
+  # Pretrained ImageNet WideResNet-50 used only as a fixed feature extractor (no training on our data);
+  # anomaly = distance of each patch to the nearest good-part patch at the same board position.
+  net_input_px: 1024       # aligned part is fed to the network at this size; one feature per 8x8 network px
+                           #   = 4x4 px of the 512 image (at 512 input: 8x8 px, too coarse for small melt spots)
+  feature_dims: 128        # random projection of the 1536 layer-2+3 features (keeps distances, much faster)
+  bank_images: 100         # good parts in the memory bank (every 2nd of train/good; 0 = all)
+  search_cells: 1          # compare with good patches up to this many cells away (small misalignment)
+  map_blur_sigma: 4        # smooth the upsampled map (px)
+  normalize: false         # true = express the map in spreads above each position's normal score
+  min_area_px: 60          # PatchCore regions smaller than this are dropped
+  threshold: 2.45          # default; tuned
+  threshold_candidates: [2.45]   # the repeated-split search picked 2.45 on every split (2.35 .. 2.9 tried)
+  seed: 0
+
+edges:                     # steps 5b/6b: Canny edge comparison with the template (per category; off by default)
+  enabled: false
+  blur_sigma: 1.5          # Gaussian blur before Canny; Canny thresholds = 0.66x / 1.33x the image median
+  min_stable: 0.7          # a template edge must be an edge (+-1 px) in >= 70% of the good images
+  tol_px: 3                # an edge counts as present if the other image has one within this distance
+
+presence:                  # step 5c: presence / absence of known components (per category; off by default)
+  enabled: false
+  components: {}           # name: [x0, y0, x1, y1] box in template pixels (512 x 512)
+  search_px: 6             # slide the golden patch +-this many px (covers small alignment errors)
+  min_sd: 0.02             # floor for the good-part spread of the match score
+  k: 5                     # default; tuned. Flagged = match more than k spreads below the good parts
+  k_candidates: [3, 4, 5, 6, 8, 10, 15]
+  strong_z: 10             # flagged >= this many spreads below: the component is gone or bent (box reported);
+                           # weaker flags (melt / scratch on the part) report the blobs found on it instead
+  bendable: []             # components that can bend (pins): strong flag + base still there -> "bent"
+  pin_base_side: bottom    # side of a pin box where the pin leaves the board: bottom | top | left | right,
+                           #   or per component {name: side}
+  pin_base_px: 10          # height of the strip at the bottom of a pin box that is compared
+  pin_base_ncc: 0.3        # base matches the golden pin at least this well -> pin still attached -> "bent"
+
+parts:                     # part-based geometric inspection (src/parts.py); off by default, on per category
+  enabled: false
+  deglare: true            # dim the glare stripes on the body before the surface check (false = version v1)
+  supervised: false        # true = an SVM trained on LABELLED photos (cross-validated) decides good / which defect
+  supervised_C: 1.0        #   from the measurements (same C as the shared pipeline's defect-or-noise SVM, not tuned)
+  chroma_max: 10           # Lab chroma below this = colourless (transistor body / leads, or a hole / gap)
+  hole_L_max: 60           # holes / strip gaps = colourless AND darker than this (used for 'lead ends in a hole')
+  body_open_px: 61         # square opening: removes holes (~16 px), strip gaps (~6 px) and leads (~15 px),
+                           #   keeps the ~200 px body
+  body_min_area_px: 5000   # smaller = no body found
+  lead_L_min: 55           # lead = colourless AND brighter than this (holes / gaps are darker)
+  lead_min_area_px: 150
+  lead_min_reach_px: 30    # a lead reaches at least this far from the body (drops glare specks at its edge)
+  lead_join_px: 25         # a bright piece within 25 px of a lead, further from the body, is the same lead past a
+  lead_piece_min_px: 60    #   shadow -> joined (pieces smaller than 60 px are ignored)
+  lead_skip_px: 12         # leads run close together right under the body: that band is skipped so they separate
+  lead_touch_px: 8         # a lead must start within this distance of that band
+  tolerance: 0.2           # normal range of each measurement = furthest value seen on a GOOD training photo + 20%
+  k_min: 3.0               #   but never narrower than 3 spreads
+  body_window: [260, 300]  # body surface template window (h, w) centred on the body
+  surface_k: 5.0           # surface pixel differs by more than 5 spreads -> changed
+  surface_min_std: 4.0
+  surface_erode_px: 6      # ignore the body's edge (outline is checked separately)
+  lead_window: [340, 360]  # expected-lead masks: window (h, w) starting at the body centre, going down
+  lead_window_above: 0
+
+ladder:                    # python main.py --ladder: settings tried for the "tuned" rows
+  tolerances: [0.0, 0.1, 0.2, 0.3, 0.5]
+  C: [0.1, 1.0, 10.0, 100.0]
+
+report:                    # after step 9: what is reported as a defect
+  min_width_mm: 0.0        # blobs thinner than this are called noise (0 = off); see visa_pcb1
+
+classifier:                # step 9 (per category overrides above)
+  model: knn                           # knn | svm
+  k: 5                                 # kNN neighbours
+  C: 1.0                               # SVM softness
+  features: shape                      # shape | shape+strength | shape+strength+location
+  k_candidates: [5]                    # (split mode only) kNN k chosen on validation
+
+match:                     # Phase C: how our blobs are compared to the answer key
+  rule: coverage           # iou = blob and defect must have IoU >= iou_threshold (strict: one blob per defect)
+                           # coverage = a defect is caught when >= cover_fraction of its pixels are under our
+                           #   blobs (per-region overlap, as in the MVTec AD / VisA papers)
+  cover_fraction: 0.3
+  merge_gap_px: 10         # answer-key specks closer than 10 px (0.5 mm) are ONE defect: VisA draws one melted
+                           #   joint / one scratch as several separate specks (243 specks -> 153 defects on the
+                           #   100 bad photos). Detection of every single speck is reported too.
+  iou_threshold: 0.3
+  tolerance_px: 3          # both blobs are grown by this before IoU (thin lines)
+  label_overlap: 0.3       # training label: blob counts as a defect if >= 30% of it is on the answer key
+  min_gt_area_px: 5
+
+spec:                      # step 10: max allowed LENGTH in mm before a defect is a reject
+  scratch: 1.0
+  bent: 0.0                # any bent pin -> reject
+  melt: 0.0                # any melted pin / solder -> reject
+  missing: 0.0             # any missing part -> reject
+  bent_lead: 0.0           # transistor: any bent / cut lead, case damage or misplaced part -> reject
+  cut_lead: 0.0
+  damaged_case: 0.0
+  misplaced: 0.0

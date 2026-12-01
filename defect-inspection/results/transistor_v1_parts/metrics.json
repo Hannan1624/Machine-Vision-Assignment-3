@@ -1,0 +1,772 @@
+{
+  "images": "100 images; every image scored as TEST once per repeat (2 repeats), by a classifier trained on the other folds",
+  "match_rule": "coverage",
+  "merge_gap_px": 10,
+  "test_images": 200,
+  "scoreboard": {
+    "real": 88,
+    "caught": 46,
+    "missed": 42,
+    "false_alarms": 32,
+    "false_alarms_on_good": 8,
+    "wrong_name": 10,
+    "caught_iou": 28,
+    "fragments": 88,
+    "fragments_caught": 46
+  },
+  "scores": {
+    "detection_rate": 0.5227,
+    "precision": 0.5897,
+    "f1": 0.5542,
+    "naming_accuracy": 0.7826,
+    "found_and_named": 0.4091,
+    "detection_rate_nameable": 0.5227,
+    "detection_rate_iou": 0.3182,
+    "detection_rate_fragments": 0.5227,
+    "false_alarms_per_good_board": 0.0667,
+    "false_alarms_per_board": 0.16,
+    "length_error_mm": 2.032,
+    "length_error_pct": 70.8,
+    "ms_per_image": 161.6,
+    "alignment_failures": 174
+  },
+  "per_type": {
+    "misplaced": {
+      "real": 20,
+      "caught": 20,
+      "missed": 0,
+      "right_name": 20,
+      "detection_rate": 1.0,
+      "found_and_named": 1.0,
+      "length_error_mm": 2.1,
+      "area_error_pct": 40.6
+    },
+    "bent_lead": {
+      "real": 22,
+      "caught": 12,
+      "missed": 10,
+      "right_name": 8,
+      "detection_rate": 0.5455,
+      "found_and_named": 0.3636,
+      "length_error_mm": 2.714,
+      "area_error_pct": 1015.6
+    },
+    "cut_lead": {
+      "real": 22,
+      "caught": 12,
+      "missed": 10,
+      "right_name": 6,
+      "detection_rate": 0.5455,
+      "found_and_named": 0.2727,
+      "length_error_mm": 1.326,
+      "area_error_pct": 69.1
+    },
+    "damaged_case": {
+      "real": 24,
+      "caught": 2,
+      "missed": 22,
+      "right_name": 2,
+      "detection_rate": 0.0833,
+      "found_and_named": 0.0833,
+      "length_error_mm": 1.498,
+      "area_error_pct": 69.8
+    }
+  },
+  "verdicts": {
+    "correct_reject": 66,
+    "escaped": 14,
+    "wrongly_rejected": 6,
+    "correct_pass": 114,
+    "accuracy": 0.9,
+    "escape_rate": 0.175,
+    "right_reason_rejects": 44,
+    "right_reason_rate": 0.55,
+    "false_reject_rate": 0.05
+  },
+  "verdicts_by_split": {
+    "rep0": {
+      "correct_reject": 33,
+      "escaped": 7,
+      "wrongly_rejected": 3,
+      "correct_pass": 57
+    },
+    "rep1": {
+      "correct_reject": 33,
+      "escaped": 7,
+      "wrongly_rejected": 3,
+      "correct_pass": 57
+    }
+  },
+  "verdicts_by_folder": {
+    "bent_lead": {
+      "images": 20,
+      "FAIL": 16,
+      "PASS": 4
+    },
+    "cut_lead": {
+      "images": 20,
+      "FAIL": 18,
+      "PASS": 2
+    },
+    "damaged_case": {
+      "images": 20,
+      "FAIL": 12,
+      "PASS": 8
+    },
+    "good": {
+      "images": 120,
+      "FAIL": 6,
+      "PASS": 114
+    },
+    "misplaced": {
+      "images": 20,
+      "FAIL": 20,
+      "PASS": 0
+    }
+  },
+  "classifier": {
+    "blob_accuracy": 0.4348
+  },
+  "method": "cross-validation",
+  "train": {
+    "images": "the same folds' TRAINING images, classifier fitted on them",
+    "match_rule": "coverage",
+    "merge_gap_px": 10,
+    "test_images": 800,
+    "scoreboard": {
+      "real": 352,
+      "caught": 184,
+      "missed": 168,
+      "false_alarms": 128,
+      "false_alarms_on_good": 32,
+      "wrong_name": 40,
+      "caught_iou": 112,
+      "fragments": 352,
+      "fragments_caught": 184
+    },
+    "scores": {
+      "detection_rate": 0.5227,
+      "precision": 0.5897,
+      "f1": 0.5542,
+      "naming_accuracy": 0.7826,
+      "found_and_named": 0.4091,
+      "detection_rate_nameable": 0.5227,
+      "detection_rate_iou": 0.3182,
+      "detection_rate_fragments": 0.5227,
+      "false_alarms_per_good_board": 0.0667,
+      "false_alarms_per_board": 0.16,
+      "length_error_mm": 2.032,
+      "length_error_pct": 70.8,
+      "ms_per_image": 161.6,
+      "alignment_failures": 696
+    },
+    "per_type": {
+      "misplaced": {
+        "real": 80,
+        "caught": 80,
+        "missed": 0,
+        "right_name": 80,
+        "detection_rate": 1.0,
+        "found_and_named": 1.0,
+        "length_error_mm": 2.1,
+        "area_error_pct": 40.6
+      },
+      "bent_lead": {
+        "real": 88,
+        "caught": 48,
+        "missed": 40,
+        "right_name": 32,
+        "detection_rate": 0.5455,
+        "found_and_named": 0.3636,
+        "length_error_mm": 2.714,
+        "area_error_pct": 1015.6
+      },
+      "cut_lead": {
+        "real": 88,
+        "caught": 48,
+        "missed": 40,
+        "right_name": 24,
+        "detection_rate": 0.5455,
+        "found_and_named": 0.2727,
+        "length_error_mm": 1.326,
+        "area_error_pct": 69.1
+      },
+      "damaged_case": {
+        "real": 96,
+        "caught": 8,
+        "missed": 88,
+        "right_name": 8,
+        "detection_rate": 0.0833,
+        "found_and_named": 0.0833,
+        "length_error_mm": 1.498,
+        "area_error_pct": 69.8
+      }
+    },
+    "verdicts": {
+      "correct_reject": 264,
+      "escaped": 56,
+      "wrongly_rejected": 24,
+      "correct_pass": 456,
+      "accuracy": 0.9,
+      "escape_rate": 0.175,
+      "right_reason_rejects": 176,
+      "right_reason_rate": 0.55,
+      "false_reject_rate": 0.05
+    },
+    "verdicts_by_split": {
+      "rep0": {
+        "correct_reject": 132,
+        "escaped": 28,
+        "wrongly_rejected": 12,
+        "correct_pass": 228
+      },
+      "rep1": {
+        "correct_reject": 132,
+        "escaped": 28,
+        "wrongly_rejected": 12,
+        "correct_pass": 228
+      }
+    },
+    "verdicts_by_folder": {
+      "bent_lead": {
+        "images": 80,
+        "FAIL": 64,
+        "PASS": 16
+      },
+      "cut_lead": {
+        "images": 80,
+        "FAIL": 72,
+        "PASS": 8
+      },
+      "damaged_case": {
+        "images": 80,
+        "FAIL": 48,
+        "PASS": 32
+      },
+      "good": {
+        "images": 480,
+        "FAIL": 24,
+        "PASS": 456
+      },
+      "misplaced": {
+        "images": 80,
+        "FAIL": 80,
+        "PASS": 0
+      }
+    },
+    "classifier": {
+      "blob_accuracy": 0.4348
+    }
+  },
+  "final_model_all_images": {
+    "images": "final model (trained on all images) on all images",
+    "match_rule": "coverage",
+    "merge_gap_px": 10,
+    "test_images": 100,
+    "scoreboard": {
+      "real": 44,
+      "caught": 23,
+      "missed": 21,
+      "false_alarms": 16,
+      "false_alarms_on_good": 4,
+      "wrong_name": 5,
+      "caught_iou": 14,
+      "fragments": 44,
+      "fragments_caught": 23
+    },
+    "scores": {
+      "detection_rate": 0.5227,
+      "precision": 0.5897,
+      "f1": 0.5542,
+      "naming_accuracy": 0.7826,
+      "found_and_named": 0.4091,
+      "detection_rate_nameable": 0.5227,
+      "detection_rate_iou": 0.3182,
+      "detection_rate_fragments": 0.5227,
+      "false_alarms_per_good_board": 0.0667,
+      "false_alarms_per_board": 0.16,
+      "length_error_mm": 2.032,
+      "length_error_pct": 70.8,
+      "ms_per_image": 161.6,
+      "alignment_failures": 87
+    },
+    "per_type": {
+      "misplaced": {
+        "real": 10,
+        "caught": 10,
+        "missed": 0,
+        "right_name": 10,
+        "detection_rate": 1.0,
+        "found_and_named": 1.0,
+        "length_error_mm": 2.1,
+        "area_error_pct": 40.6
+      },
+      "bent_lead": {
+        "real": 11,
+        "caught": 6,
+        "missed": 5,
+        "right_name": 4,
+        "detection_rate": 0.5455,
+        "found_and_named": 0.3636,
+        "length_error_mm": 2.714,
+        "area_error_pct": 1015.6
+      },
+      "cut_lead": {
+        "real": 11,
+        "caught": 6,
+        "missed": 5,
+        "right_name": 3,
+        "detection_rate": 0.5455,
+        "found_and_named": 0.2727,
+        "length_error_mm": 1.326,
+        "area_error_pct": 69.1
+      },
+      "damaged_case": {
+        "real": 12,
+        "caught": 1,
+        "missed": 11,
+        "right_name": 1,
+        "detection_rate": 0.0833,
+        "found_and_named": 0.0833,
+        "length_error_mm": 1.498,
+        "area_error_pct": 69.8
+      }
+    },
+    "verdicts": {
+      "correct_reject": 33,
+      "escaped": 7,
+      "wrongly_rejected": 3,
+      "correct_pass": 57,
+      "accuracy": 0.9,
+      "escape_rate": 0.175,
+      "right_reason_rejects": 22,
+      "right_reason_rate": 0.55,
+      "false_reject_rate": 0.05
+    },
+    "verdicts_by_split": {
+      "all": {
+        "correct_reject": 33,
+        "escaped": 7,
+        "wrongly_rejected": 3,
+        "correct_pass": 57
+      }
+    },
+    "verdicts_by_folder": {
+      "bent_lead": {
+        "images": 10,
+        "FAIL": 8,
+        "PASS": 2
+      },
+      "cut_lead": {
+        "images": 10,
+        "FAIL": 9,
+        "PASS": 1
+      },
+      "damaged_case": {
+        "images": 10,
+        "FAIL": 6,
+        "PASS": 4
+      },
+      "good": {
+        "images": 60,
+        "FAIL": 3,
+        "PASS": 57
+      },
+      "misplaced": {
+        "images": 10,
+        "FAIL": 10,
+        "PASS": 0
+      }
+    },
+    "classifier": {
+      "blob_accuracy": 0.4348
+    }
+  },
+  "per_object": {
+    "transistor": {
+      "images": "transistor: every image scored as TEST once per repeat",
+      "match_rule": "coverage",
+      "merge_gap_px": 10,
+      "test_images": 200,
+      "scoreboard": {
+        "real": 88,
+        "caught": 46,
+        "missed": 42,
+        "false_alarms": 32,
+        "false_alarms_on_good": 8,
+        "wrong_name": 10,
+        "caught_iou": 28,
+        "fragments": 88,
+        "fragments_caught": 46
+      },
+      "scores": {
+        "detection_rate": 0.5227,
+        "precision": 0.5897,
+        "f1": 0.5542,
+        "naming_accuracy": 0.7826,
+        "found_and_named": 0.4091,
+        "detection_rate_nameable": 0.5227,
+        "detection_rate_iou": 0.3182,
+        "detection_rate_fragments": 0.5227,
+        "false_alarms_per_good_board": 0.0667,
+        "false_alarms_per_board": 0.16,
+        "length_error_mm": 2.032,
+        "length_error_pct": 70.8,
+        "ms_per_image": 161.6,
+        "alignment_failures": 174
+      },
+      "per_type": {
+        "misplaced": {
+          "real": 20,
+          "caught": 20,
+          "missed": 0,
+          "right_name": 20,
+          "detection_rate": 1.0,
+          "found_and_named": 1.0,
+          "length_error_mm": 2.1,
+          "area_error_pct": 40.6
+        },
+        "bent_lead": {
+          "real": 22,
+          "caught": 12,
+          "missed": 10,
+          "right_name": 8,
+          "detection_rate": 0.5455,
+          "found_and_named": 0.3636,
+          "length_error_mm": 2.714,
+          "area_error_pct": 1015.6
+        },
+        "cut_lead": {
+          "real": 22,
+          "caught": 12,
+          "missed": 10,
+          "right_name": 6,
+          "detection_rate": 0.5455,
+          "found_and_named": 0.2727,
+          "length_error_mm": 1.326,
+          "area_error_pct": 69.1
+        },
+        "damaged_case": {
+          "real": 24,
+          "caught": 2,
+          "missed": 22,
+          "right_name": 2,
+          "detection_rate": 0.0833,
+          "found_and_named": 0.0833,
+          "length_error_mm": 1.498,
+          "area_error_pct": 69.8
+        }
+      },
+      "verdicts": {
+        "correct_reject": 66,
+        "escaped": 14,
+        "wrongly_rejected": 6,
+        "correct_pass": 114,
+        "accuracy": 0.9,
+        "escape_rate": 0.175,
+        "right_reason_rejects": 44,
+        "right_reason_rate": 0.55,
+        "false_reject_rate": 0.05
+      },
+      "verdicts_by_split": {
+        "rep0": {
+          "correct_reject": 33,
+          "escaped": 7,
+          "wrongly_rejected": 3,
+          "correct_pass": 57
+        },
+        "rep1": {
+          "correct_reject": 33,
+          "escaped": 7,
+          "wrongly_rejected": 3,
+          "correct_pass": 57
+        }
+      },
+      "verdicts_by_folder": {
+        "bent_lead": {
+          "images": 20,
+          "FAIL": 16,
+          "PASS": 4
+        },
+        "cut_lead": {
+          "images": 20,
+          "FAIL": 18,
+          "PASS": 2
+        },
+        "damaged_case": {
+          "images": 20,
+          "FAIL": 12,
+          "PASS": 8
+        },
+        "good": {
+          "images": 120,
+          "FAIL": 6,
+          "PASS": 114
+        },
+        "misplaced": {
+          "images": 20,
+          "FAIL": 20,
+          "PASS": 0
+        }
+      },
+      "classifier": {
+        "blob_accuracy": 0.4348
+      },
+      "train": {
+        "images": "transistor: the same folds' TRAINING images",
+        "match_rule": "coverage",
+        "merge_gap_px": 10,
+        "test_images": 800,
+        "scoreboard": {
+          "real": 352,
+          "caught": 184,
+          "missed": 168,
+          "false_alarms": 128,
+          "false_alarms_on_good": 32,
+          "wrong_name": 40,
+          "caught_iou": 112,
+          "fragments": 352,
+          "fragments_caught": 184
+        },
+        "scores": {
+          "detection_rate": 0.5227,
+          "precision": 0.5897,
+          "f1": 0.5542,
+          "naming_accuracy": 0.7826,
+          "found_and_named": 0.4091,
+          "detection_rate_nameable": 0.5227,
+          "detection_rate_iou": 0.3182,
+          "detection_rate_fragments": 0.5227,
+          "false_alarms_per_good_board": 0.0667,
+          "false_alarms_per_board": 0.16,
+          "length_error_mm": 2.032,
+          "length_error_pct": 70.8,
+          "ms_per_image": 161.6,
+          "alignment_failures": 696
+        },
+        "per_type": {
+          "misplaced": {
+            "real": 80,
+            "caught": 80,
+            "missed": 0,
+            "right_name": 80,
+            "detection_rate": 1.0,
+            "found_and_named": 1.0,
+            "length_error_mm": 2.1,
+            "area_error_pct": 40.6
+          },
+          "bent_lead": {
+            "real": 88,
+            "caught": 48,
+            "missed": 40,
+            "right_name": 32,
+            "detection_rate": 0.5455,
+            "found_and_named": 0.3636,
+            "length_error_mm": 2.714,
+            "area_error_pct": 1015.6
+          },
+          "cut_lead": {
+            "real": 88,
+            "caught": 48,
+            "missed": 40,
+            "right_name": 24,
+            "detection_rate": 0.5455,
+            "found_and_named": 0.2727,
+            "length_error_mm": 1.326,
+            "area_error_pct": 69.1
+          },
+          "damaged_case": {
+            "real": 96,
+            "caught": 8,
+            "missed": 88,
+            "right_name": 8,
+            "detection_rate": 0.0833,
+            "found_and_named": 0.0833,
+            "length_error_mm": 1.498,
+            "area_error_pct": 69.8
+          }
+        },
+        "verdicts": {
+          "correct_reject": 264,
+          "escaped": 56,
+          "wrongly_rejected": 24,
+          "correct_pass": 456,
+          "accuracy": 0.9,
+          "escape_rate": 0.175,
+          "right_reason_rejects": 176,
+          "right_reason_rate": 0.55,
+          "false_reject_rate": 0.05
+        },
+        "verdicts_by_split": {
+          "rep0": {
+            "correct_reject": 132,
+            "escaped": 28,
+            "wrongly_rejected": 12,
+            "correct_pass": 228
+          },
+          "rep1": {
+            "correct_reject": 132,
+            "escaped": 28,
+            "wrongly_rejected": 12,
+            "correct_pass": 228
+          }
+        },
+        "verdicts_by_folder": {
+          "bent_lead": {
+            "images": 80,
+            "FAIL": 64,
+            "PASS": 16
+          },
+          "cut_lead": {
+            "images": 80,
+            "FAIL": 72,
+            "PASS": 8
+          },
+          "damaged_case": {
+            "images": 80,
+            "FAIL": 48,
+            "PASS": 32
+          },
+          "good": {
+            "images": 480,
+            "FAIL": 24,
+            "PASS": 456
+          },
+          "misplaced": {
+            "images": 80,
+            "FAIL": 80,
+            "PASS": 0
+          }
+        },
+        "classifier": {
+          "blob_accuracy": 0.4348
+        }
+      },
+      "final_model_all_images": {
+        "images": "transistor: final model on all images",
+        "match_rule": "coverage",
+        "merge_gap_px": 10,
+        "test_images": 100,
+        "scoreboard": {
+          "real": 44,
+          "caught": 23,
+          "missed": 21,
+          "false_alarms": 16,
+          "false_alarms_on_good": 4,
+          "wrong_name": 5,
+          "caught_iou": 14,
+          "fragments": 44,
+          "fragments_caught": 23
+        },
+        "scores": {
+          "detection_rate": 0.5227,
+          "precision": 0.5897,
+          "f1": 0.5542,
+          "naming_accuracy": 0.7826,
+          "found_and_named": 0.4091,
+          "detection_rate_nameable": 0.5227,
+          "detection_rate_iou": 0.3182,
+          "detection_rate_fragments": 0.5227,
+          "false_alarms_per_good_board": 0.0667,
+          "false_alarms_per_board": 0.16,
+          "length_error_mm": 2.032,
+          "length_error_pct": 70.8,
+          "ms_per_image": 161.6,
+          "alignment_failures": 87
+        },
+        "per_type": {
+          "misplaced": {
+            "real": 10,
+            "caught": 10,
+            "missed": 0,
+            "right_name": 10,
+            "detection_rate": 1.0,
+            "found_and_named": 1.0,
+            "length_error_mm": 2.1,
+            "area_error_pct": 40.6
+          },
+          "bent_lead": {
+            "real": 11,
+            "caught": 6,
+            "missed": 5,
+            "right_name": 4,
+            "detection_rate": 0.5455,
+            "found_and_named": 0.3636,
+            "length_error_mm": 2.714,
+            "area_error_pct": 1015.6
+          },
+          "cut_lead": {
+            "real": 11,
+            "caught": 6,
+            "missed": 5,
+            "right_name": 3,
+            "detection_rate": 0.5455,
+            "found_and_named": 0.2727,
+            "length_error_mm": 1.326,
+            "area_error_pct": 69.1
+          },
+          "damaged_case": {
+            "real": 12,
+            "caught": 1,
+            "missed": 11,
+            "right_name": 1,
+            "detection_rate": 0.0833,
+            "found_and_named": 0.0833,
+            "length_error_mm": 1.498,
+            "area_error_pct": 69.8
+          }
+        },
+        "verdicts": {
+          "correct_reject": 33,
+          "escaped": 7,
+          "wrongly_rejected": 3,
+          "correct_pass": 57,
+          "accuracy": 0.9,
+          "escape_rate": 0.175,
+          "right_reason_rejects": 22,
+          "right_reason_rate": 0.55,
+          "false_reject_rate": 0.05
+        },
+        "verdicts_by_split": {
+          "all": {
+            "correct_reject": 33,
+            "escaped": 7,
+            "wrongly_rejected": 3,
+            "correct_pass": 57
+          }
+        },
+        "verdicts_by_folder": {
+          "bent_lead": {
+            "images": 10,
+            "FAIL": 8,
+            "PASS": 2
+          },
+          "cut_lead": {
+            "images": 10,
+            "FAIL": 9,
+            "PASS": 1
+          },
+          "damaged_case": {
+            "images": 10,
+            "FAIL": 6,
+            "PASS": 4
+          },
+          "good": {
+            "images": 60,
+            "FAIL": 3,
+            "PASS": 57
+          },
+          "misplaced": {
+            "images": 10,
+            "FAIL": 10,
+            "PASS": 0
+          }
+        },
+        "classifier": {
+          "blob_accuracy": 0.4348
+        }
+      },
+      "method": "parts"
+    }
+  }
+}

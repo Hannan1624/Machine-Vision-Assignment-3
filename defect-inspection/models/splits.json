@@ -1,0 +1,4570 @@
+{
+  "method": "cv",
+  "data_root": "data",
+  "train": [],
+  "val": [],
+  "test": [
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/000.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/000_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/001.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/001_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/002.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/002_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/003.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/003_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/004.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/004_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/005.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/005_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/006.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/006_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/007.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/007_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/008.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/008_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/010.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/010_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/011.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/011_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/012.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/012_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/013.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/013_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/bent/014.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/bent/014_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/combined/009.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/combined/009_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/combined/020.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/combined/020_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/combined/040.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/combined/040_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/combined/051.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/combined/051_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/combined/053.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/combined/053_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/combined/069.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/combined/069_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/combined/080.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/combined/080_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/combined/084.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/combined/084_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/combined/097.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/combined/097_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0001.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0016.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0018.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0020.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0033.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0038.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0049.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0053.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0056.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0064.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0076.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0085.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0113.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0116.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0149.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0150.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0174.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0177.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0184.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0185.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0188.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0192.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0195.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0200.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0202.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0210.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0211.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0256.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0282.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0289.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0290.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0316.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0327.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0329.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0330.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0342.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0353.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0361.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0369.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0372.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0386.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0400.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0406.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0417.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0425.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0439.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0444.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0446.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0454.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0456.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0457.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0474.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0475.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0487.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0489.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0509.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0516.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0531.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0536.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0539.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0542.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0568.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0577.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0582.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0585.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0587.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0589.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0595.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0600.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0607.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0626.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0627.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0629.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0634.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0636.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0641.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0684.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0731.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0745.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0750.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0760.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0767.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0774.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0784.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0793.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0796.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0803.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0804.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0817.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0847.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0868.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0886.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0899.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0904.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0915.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0938.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0941.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0961.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0992.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/good/0995.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/015.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/015_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/016.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/016_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/017.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/017_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/018.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/018_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/019.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/019_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/021.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/021_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/022.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/022_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/023.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/023_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/024.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/024_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/025.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/025_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/026.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/026_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/027.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/027_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/028.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/028_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/029.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/029_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/030.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/030_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/031.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/031_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/032.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/032_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/033.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/033_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/034.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/034_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/035.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/035_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/036.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/036_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/037.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/037_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/038.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/038_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/039.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/039_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/060.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/060_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/061.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/061_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/062.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/062_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/063.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/063_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/064.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/064_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/065.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/065_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/066.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/066_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/067.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/067_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/068.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/068_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/070.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/070_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/071.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/071_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/072.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/072_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/073.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/073_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/074.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/074_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/075.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/075_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/076.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/076_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/077.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/077_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/078.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/078_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/079.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/079_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/081.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/081_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/082.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/082_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/melt/083.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/melt/083_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/041.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/041_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/042.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/042_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/043.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/043_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/044.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/044_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/045.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/045_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/046.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/046_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/047.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/047_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/048.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/048_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/049.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/049_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/050.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/050_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/052.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/052_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/054.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/054_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/055.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/055_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/056.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/056_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/057.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/057_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/058.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/058_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/missing/059.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/missing/059_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/085.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/085_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/086.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/086_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/087.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/087_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/088.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/088_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/089.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/089_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/090.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/090_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/091.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/091_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/092.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/092_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/093.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/093_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/094.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/094_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/095.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/095_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/096.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/096_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/098.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/098_mask.png"
+    },
+    {
+      "category": "visa_pcb1",
+      "path": "data/visa_pcb1/pcb1/test/scratch/099.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb1/pcb1/ground_truth/scratch/099_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/000.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/000_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/001.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/001_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/002.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/002_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/003.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/003_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/004.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/004_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/005.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/005_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/007.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/007_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/008.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/008_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/009.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/009_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/010.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/010_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/011.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/011_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/012.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/012_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/013.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/013_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/014.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/014_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/015.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/015_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/016.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/016_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/017.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/017_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/018.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/018_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/bent/019.JPG",
+      "folder": "bent",
+      "true_class": "bent",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/bent/019_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/combined/006.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/combined/006_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/combined/020.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/combined/020_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/combined/045.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/combined/045_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/combined/046.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/combined/046_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/combined/048.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/combined/048_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/combined/051.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/combined/051_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/combined/079.JPG",
+      "folder": "combined",
+      "true_class": "combined",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/combined/079_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0010.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0013.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0022.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0024.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0047.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0050.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0072.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0079.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0086.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0091.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0093.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0123.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0134.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0141.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0150.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0155.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0158.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0173.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0180.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0182.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0187.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0193.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0200.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0216.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0222.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0227.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0231.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0237.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0240.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0249.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0251.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0261.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0267.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0277.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0282.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0294.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0301.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0305.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0319.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0336.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0338.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0368.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0383.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0384.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0387.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0388.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0389.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0391.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0406.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0417.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0424.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0427.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0459.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0463.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0469.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0474.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0482.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0500.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0515.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0553.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0562.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0565.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0573.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0581.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0596.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0602.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0633.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0638.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0666.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0688.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0714.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0716.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0724.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0746.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0748.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0762.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0766.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0768.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0776.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0779.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0791.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0806.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0824.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0831.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0832.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0836.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0839.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0865.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0870.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0883.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0886.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0887.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0905.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0907.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0935.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0946.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0953.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0963.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0967.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/good/0988.JPG",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/021.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/021_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/022.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/022_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/023.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/023_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/024.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/024_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/025.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/025_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/026.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/026_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/027.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/027_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/028.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/028_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/029.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/029_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/030.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/030_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/031.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/031_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/032.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/032_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/033.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/033_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/034.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/034_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/035.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/035_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/036.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/036_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/037.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/037_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/038.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/038_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/039.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/039_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/060.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/060_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/061.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/061_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/062.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/062_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/063.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/063_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/064.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/064_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/065.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/065_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/066.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/066_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/067.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/067_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/068.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/068_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/069.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/069_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/070.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/070_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/071.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/071_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/072.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/072_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/073.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/073_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/074.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/074_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/075.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/075_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/076.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/076_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/077.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/077_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/melt/078.JPG",
+      "folder": "melt",
+      "true_class": "melt",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/melt/078_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/040.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/040_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/041.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/041_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/042.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/042_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/043.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/043_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/044.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/044_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/047.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/047_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/049.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/049_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/050.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/050_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/052.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/052_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/053.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/053_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/054.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/054_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/055.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/055_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/056.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/056_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/057.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/057_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/058.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/058_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/missing/059.JPG",
+      "folder": "missing",
+      "true_class": "missing",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/missing/059_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/080.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/080_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/081.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/081_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/082.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/082_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/083.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/083_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/084.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/084_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/085.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/085_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/086.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/086_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/087.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/087_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/088.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/088_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/089.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/089_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/090.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/090_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/091.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/091_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/092.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/092_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/093.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/093_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/094.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/094_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/095.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/095_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/096.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/096_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/097.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/097_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/098.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/098_mask.png"
+    },
+    {
+      "category": "visa_pcb3",
+      "path": "data/visa_pcb3/pcb3/test/scratch/099.JPG",
+      "folder": "scratch",
+      "true_class": "scratch",
+      "mask": "data/visa_pcb3/pcb3/ground_truth/scratch/099_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/bent_lead/000.png",
+      "folder": "bent_lead",
+      "true_class": "bent_lead",
+      "mask": "data/transistor/ground_truth/bent_lead/000_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/bent_lead/001.png",
+      "folder": "bent_lead",
+      "true_class": "bent_lead",
+      "mask": "data/transistor/ground_truth/bent_lead/001_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/bent_lead/002.png",
+      "folder": "bent_lead",
+      "true_class": "bent_lead",
+      "mask": "data/transistor/ground_truth/bent_lead/002_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/bent_lead/003.png",
+      "folder": "bent_lead",
+      "true_class": "bent_lead",
+      "mask": "data/transistor/ground_truth/bent_lead/003_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/bent_lead/004.png",
+      "folder": "bent_lead",
+      "true_class": "bent_lead",
+      "mask": "data/transistor/ground_truth/bent_lead/004_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/bent_lead/005.png",
+      "folder": "bent_lead",
+      "true_class": "bent_lead",
+      "mask": "data/transistor/ground_truth/bent_lead/005_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/bent_lead/006.png",
+      "folder": "bent_lead",
+      "true_class": "bent_lead",
+      "mask": "data/transistor/ground_truth/bent_lead/006_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/bent_lead/007.png",
+      "folder": "bent_lead",
+      "true_class": "bent_lead",
+      "mask": "data/transistor/ground_truth/bent_lead/007_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/bent_lead/008.png",
+      "folder": "bent_lead",
+      "true_class": "bent_lead",
+      "mask": "data/transistor/ground_truth/bent_lead/008_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/bent_lead/009.png",
+      "folder": "bent_lead",
+      "true_class": "bent_lead",
+      "mask": "data/transistor/ground_truth/bent_lead/009_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/cut_lead/000.png",
+      "folder": "cut_lead",
+      "true_class": "cut_lead",
+      "mask": "data/transistor/ground_truth/cut_lead/000_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/cut_lead/001.png",
+      "folder": "cut_lead",
+      "true_class": "cut_lead",
+      "mask": "data/transistor/ground_truth/cut_lead/001_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/cut_lead/002.png",
+      "folder": "cut_lead",
+      "true_class": "cut_lead",
+      "mask": "data/transistor/ground_truth/cut_lead/002_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/cut_lead/003.png",
+      "folder": "cut_lead",
+      "true_class": "cut_lead",
+      "mask": "data/transistor/ground_truth/cut_lead/003_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/cut_lead/004.png",
+      "folder": "cut_lead",
+      "true_class": "cut_lead",
+      "mask": "data/transistor/ground_truth/cut_lead/004_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/cut_lead/005.png",
+      "folder": "cut_lead",
+      "true_class": "cut_lead",
+      "mask": "data/transistor/ground_truth/cut_lead/005_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/cut_lead/006.png",
+      "folder": "cut_lead",
+      "true_class": "cut_lead",
+      "mask": "data/transistor/ground_truth/cut_lead/006_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/cut_lead/007.png",
+      "folder": "cut_lead",
+      "true_class": "cut_lead",
+      "mask": "data/transistor/ground_truth/cut_lead/007_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/cut_lead/008.png",
+      "folder": "cut_lead",
+      "true_class": "cut_lead",
+      "mask": "data/transistor/ground_truth/cut_lead/008_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/cut_lead/009.png",
+      "folder": "cut_lead",
+      "true_class": "cut_lead",
+      "mask": "data/transistor/ground_truth/cut_lead/009_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/damaged_case/000.png",
+      "folder": "damaged_case",
+      "true_class": "damaged_case",
+      "mask": "data/transistor/ground_truth/damaged_case/000_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/damaged_case/001.png",
+      "folder": "damaged_case",
+      "true_class": "damaged_case",
+      "mask": "data/transistor/ground_truth/damaged_case/001_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/damaged_case/002.png",
+      "folder": "damaged_case",
+      "true_class": "damaged_case",
+      "mask": "data/transistor/ground_truth/damaged_case/002_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/damaged_case/003.png",
+      "folder": "damaged_case",
+      "true_class": "damaged_case",
+      "mask": "data/transistor/ground_truth/damaged_case/003_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/damaged_case/004.png",
+      "folder": "damaged_case",
+      "true_class": "damaged_case",
+      "mask": "data/transistor/ground_truth/damaged_case/004_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/damaged_case/005.png",
+      "folder": "damaged_case",
+      "true_class": "damaged_case",
+      "mask": "data/transistor/ground_truth/damaged_case/005_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/damaged_case/006.png",
+      "folder": "damaged_case",
+      "true_class": "damaged_case",
+      "mask": "data/transistor/ground_truth/damaged_case/006_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/damaged_case/007.png",
+      "folder": "damaged_case",
+      "true_class": "damaged_case",
+      "mask": "data/transistor/ground_truth/damaged_case/007_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/damaged_case/008.png",
+      "folder": "damaged_case",
+      "true_class": "damaged_case",
+      "mask": "data/transistor/ground_truth/damaged_case/008_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/damaged_case/009.png",
+      "folder": "damaged_case",
+      "true_class": "damaged_case",
+      "mask": "data/transistor/ground_truth/damaged_case/009_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/000.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/001.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/002.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/003.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/004.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/005.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/006.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/007.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/008.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/009.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/010.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/011.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/012.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/013.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/014.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/015.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/016.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/017.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/018.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/019.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/020.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/021.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/022.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/023.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/024.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/025.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/026.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/027.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/028.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/029.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/030.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/031.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/032.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/033.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/034.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/035.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/036.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/037.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/038.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/039.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/040.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/041.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/042.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/043.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/044.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/045.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/046.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/047.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/048.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/049.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/050.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/051.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/052.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/053.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/054.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/055.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/056.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/057.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/058.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/good/059.png",
+      "folder": "good",
+      "true_class": "good",
+      "mask": null
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/misplaced/000.png",
+      "folder": "misplaced",
+      "true_class": "misplaced",
+      "mask": "data/transistor/ground_truth/misplaced/000_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/misplaced/001.png",
+      "folder": "misplaced",
+      "true_class": "misplaced",
+      "mask": "data/transistor/ground_truth/misplaced/001_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/misplaced/002.png",
+      "folder": "misplaced",
+      "true_class": "misplaced",
+      "mask": "data/transistor/ground_truth/misplaced/002_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/misplaced/003.png",
+      "folder": "misplaced",
+      "true_class": "misplaced",
+      "mask": "data/transistor/ground_truth/misplaced/003_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/misplaced/004.png",
+      "folder": "misplaced",
+      "true_class": "misplaced",
+      "mask": "data/transistor/ground_truth/misplaced/004_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/misplaced/005.png",
+      "folder": "misplaced",
+      "true_class": "misplaced",
+      "mask": "data/transistor/ground_truth/misplaced/005_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/misplaced/006.png",
+      "folder": "misplaced",
+      "true_class": "misplaced",
+      "mask": "data/transistor/ground_truth/misplaced/006_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/misplaced/007.png",
+      "folder": "misplaced",
+      "true_class": "misplaced",
+      "mask": "data/transistor/ground_truth/misplaced/007_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/misplaced/008.png",
+      "folder": "misplaced",
+      "true_class": "misplaced",
+      "mask": "data/transistor/ground_truth/misplaced/008_mask.png"
+    },
+    {
+      "category": "transistor",
+      "path": "data/transistor/test/misplaced/009.png",
+      "folder": "misplaced",
+      "true_class": "misplaced",
+      "mask": "data/transistor/ground_truth/misplaced/009_mask.png"
+    }
+  ],
+  "folds": [
+    {
+      "rep": 0,
+      "fold": 0,
+      "test": [
+        2,
+        6,
+        7,
+        14,
+        17,
+        23,
+        32,
+        37,
+        39,
+        41,
+        45,
+        49,
+        56,
+        65,
+        73,
+        79,
+        83,
+        90,
+        91,
+        93,
+        94,
+        98,
+        100,
+        108,
+        122,
+        123,
+        129,
+        131,
+        141,
+        149,
+        151,
+        155,
+        157,
+        160,
+        169,
+        170,
+        175,
+        180,
+        187,
+        191,
+        200,
+        203,
+        206,
+        210,
+        222,
+        225,
+        229,
+        232,
+        243,
+        248,
+        249,
+        250,
+        253,
+        259,
+        266,
+        276,
+        286,
+        294,
+        297,
+        299,
+        300,
+        302,
+        303,
+        307,
+        309,
+        317,
+        332,
+        334,
+        343,
+        353,
+        357,
+        359,
+        362,
+        364,
+        365,
+        370,
+        386,
+        387,
+        389,
+        396,
+        401,
+        403,
+        410,
+        411,
+        422,
+        428,
+        430,
+        432,
+        433,
+        446,
+        447,
+        457,
+        464,
+        469,
+        472,
+        474,
+        476,
+        489,
+        494,
+        498
+      ]
+    },
+    {
+      "rep": 0,
+      "fold": 1,
+      "test": [
+        4,
+        9,
+        12,
+        16,
+        20,
+        25,
+        33,
+        34,
+        40,
+        46,
+        47,
+        50,
+        52,
+        58,
+        62,
+        66,
+        68,
+        70,
+        76,
+        78,
+        81,
+        95,
+        115,
+        118,
+        119,
+        127,
+        130,
+        135,
+        136,
+        142,
+        145,
+        146,
+        148,
+        158,
+        172,
+        177,
+        185,
+        190,
+        195,
+        197,
+        201,
+        213,
+        215,
+        218,
+        220,
+        228,
+        233,
+        235,
+        238,
+        241,
+        247,
+        251,
+        258,
+        262,
+        264,
+        269,
+        273,
+        277,
+        279,
+        281,
+        289,
+        291,
+        292,
+        304,
+        306,
+        326,
+        333,
+        338,
+        347,
+        348,
+        350,
+        351,
+        360,
+        367,
+        374,
+        379,
+        390,
+        393,
+        394,
+        395,
+        405,
+        408,
+        414,
+        419,
+        421,
+        426,
+        441,
+        442,
+        443,
+        449,
+        453,
+        463,
+        467,
+        470,
+        473,
+        479,
+        480,
+        487,
+        491,
+        493
+      ]
+    },
+    {
+      "rep": 0,
+      "fold": 2,
+      "test": [
+        5,
+        10,
+        13,
+        18,
+        19,
+        24,
+        27,
+        29,
+        30,
+        35,
+        43,
+        51,
+        59,
+        64,
+        77,
+        85,
+        89,
+        102,
+        103,
+        105,
+        111,
+        112,
+        113,
+        116,
+        120,
+        133,
+        137,
+        139,
+        144,
+        154,
+        162,
+        163,
+        167,
+        168,
+        171,
+        173,
+        178,
+        189,
+        193,
+        194,
+        202,
+        204,
+        211,
+        216,
+        224,
+        226,
+        230,
+        236,
+        237,
+        239,
+        252,
+        254,
+        261,
+        263,
+        285,
+        290,
+        295,
+        298,
+        311,
+        312,
+        314,
+        319,
+        321,
+        322,
+        324,
+        330,
+        337,
+        339,
+        340,
+        341,
+        344,
+        346,
+        355,
+        366,
+        368,
+        372,
+        384,
+        385,
+        392,
+        397,
+        402,
+        407,
+        413,
+        415,
+        425,
+        429,
+        431,
+        436,
+        439,
+        445,
+        448,
+        450,
+        456,
+        460,
+        465,
+        481,
+        483,
+        485,
+        490,
+        499
+      ]
+    },
+    {
+      "rep": 0,
+      "fold": 3,
+      "test": [
+        0,
+        1,
+        11,
+        15,
+        26,
+        38,
+        44,
+        48,
+        54,
+        55,
+        57,
+        67,
+        69,
+        71,
+        74,
+        75,
+        80,
+        84,
+        87,
+        96,
+        107,
+        109,
+        117,
+        121,
+        125,
+        126,
+        128,
+        138,
+        140,
+        143,
+        147,
+        152,
+        165,
+        166,
+        176,
+        179,
+        184,
+        188,
+        192,
+        198,
+        207,
+        208,
+        214,
+        217,
+        223,
+        227,
+        231,
+        244,
+        255,
+        256,
+        260,
+        271,
+        274,
+        275,
+        278,
+        280,
+        282,
+        283,
+        287,
+        288,
+        296,
+        305,
+        310,
+        316,
+        318,
+        327,
+        329,
+        331,
+        336,
+        345,
+        349,
+        352,
+        356,
+        371,
+        373,
+        378,
+        380,
+        381,
+        383,
+        398,
+        404,
+        409,
+        416,
+        418,
+        423,
+        427,
+        434,
+        435,
+        451,
+        452,
+        454,
+        459,
+        466,
+        471,
+        475,
+        478,
+        482,
+        486,
+        492,
+        497
+      ]
+    },
+    {
+      "rep": 0,
+      "fold": 4,
+      "test": [
+        3,
+        8,
+        21,
+        22,
+        28,
+        31,
+        36,
+        42,
+        53,
+        60,
+        61,
+        63,
+        72,
+        82,
+        86,
+        88,
+        92,
+        97,
+        99,
+        101,
+        104,
+        106,
+        110,
+        114,
+        124,
+        132,
+        134,
+        150,
+        153,
+        156,
+        159,
+        161,
+        164,
+        174,
+        181,
+        182,
+        183,
+        186,
+        196,
+        199,
+        205,
+        209,
+        212,
+        219,
+        221,
+        234,
+        240,
+        242,
+        245,
+        246,
+        257,
+        265,
+        267,
+        268,
+        270,
+        272,
+        284,
+        293,
+        301,
+        308,
+        313,
+        315,
+        320,
+        323,
+        325,
+        328,
+        335,
+        342,
+        354,
+        358,
+        361,
+        363,
+        369,
+        375,
+        376,
+        377,
+        382,
+        388,
+        391,
+        399,
+        400,
+        406,
+        412,
+        417,
+        420,
+        424,
+        437,
+        438,
+        440,
+        444,
+        455,
+        458,
+        461,
+        462,
+        468,
+        477,
+        484,
+        488,
+        495,
+        496
+      ]
+    },
+    {
+      "rep": 1,
+      "fold": 0,
+      "test": [
+        4,
+        11,
+        12,
+        17,
+        22,
+        26,
+        27,
+        32,
+        39,
+        45,
+        46,
+        50,
+        53,
+        54,
+        55,
+        56,
+        58,
+        63,
+        70,
+        71,
+        79,
+        82,
+        99,
+        104,
+        119,
+        124,
+        130,
+        131,
+        135,
+        139,
+        148,
+        152,
+        154,
+        160,
+        172,
+        178,
+        179,
+        181,
+        192,
+        197,
+        211,
+        214,
+        215,
+        217,
+        220,
+        221,
+        229,
+        230,
+        235,
+        242,
+        250,
+        251,
+        254,
+        255,
+        258,
+        259,
+        260,
+        261,
+        263,
+        269,
+        277,
+        278,
+        286,
+        290,
+        306,
+        311,
+        330,
+        333,
+        337,
+        346,
+        348,
+        352,
+        354,
+        365,
+        371,
+        379,
+        389,
+        390,
+        391,
+        395,
+        406,
+        408,
+        412,
+        417,
+        422,
+        423,
+        432,
+        437,
+        440,
+        441,
+        445,
+        448,
+        458,
+        474,
+        478,
+        481,
+        484,
+        486,
+        492,
+        495
+      ]
+    },
+    {
+      "rep": 1,
+      "fold": 1,
+      "test": [
+        8,
+        10,
+        13,
+        20,
+        21,
+        23,
+        30,
+        36,
+        38,
+        44,
+        48,
+        51,
+        57,
+        59,
+        78,
+        81,
+        91,
+        92,
+        94,
+        95,
+        96,
+        106,
+        114,
+        118,
+        122,
+        140,
+        141,
+        143,
+        146,
+        149,
+        150,
+        153,
+        159,
+        167,
+        169,
+        180,
+        183,
+        188,
+        193,
+        198,
+        201,
+        204,
+        210,
+        218,
+        225,
+        231,
+        237,
+        241,
+        245,
+        248,
+        256,
+        262,
+        264,
+        266,
+        285,
+        289,
+        298,
+        299,
+        301,
+        302,
+        303,
+        313,
+        317,
+        321,
+        325,
+        328,
+        329,
+        334,
+        340,
+        341,
+        344,
+        347,
+        350,
+        364,
+        366,
+        369,
+        380,
+        384,
+        393,
+        399,
+        400,
+        404,
+        416,
+        419,
+        427,
+        429,
+        430,
+        434,
+        436,
+        438,
+        444,
+        450,
+        454,
+        456,
+        461,
+        462,
+        468,
+        477,
+        491,
+        496
+      ]
+    },
+    {
+      "rep": 1,
+      "fold": 2,
+      "test": [
+        1,
+        5,
+        6,
+        16,
+        18,
+        29,
+        31,
+        35,
+        40,
+        41,
+        42,
+        62,
+        68,
+        69,
+        75,
+        76,
+        84,
+        85,
+        87,
+        90,
+        97,
+        101,
+        108,
+        109,
+        115,
+        123,
+        125,
+        129,
+        136,
+        138,
+        144,
+        155,
+        161,
+        166,
+        170,
+        176,
+        184,
+        189,
+        194,
+        195,
+        200,
+        205,
+        207,
+        213,
+        224,
+        226,
+        243,
+        246,
+        249,
+        252,
+        268,
+        270,
+        271,
+        273,
+        275,
+        282,
+        287,
+        292,
+        294,
+        297,
+        304,
+        308,
+        315,
+        316,
+        322,
+        331,
+        335,
+        342,
+        349,
+        353,
+        355,
+        356,
+        362,
+        375,
+        376,
+        378,
+        386,
+        392,
+        394,
+        398,
+        405,
+        409,
+        411,
+        413,
+        425,
+        426,
+        439,
+        453,
+        459,
+        463,
+        465,
+        469,
+        470,
+        471,
+        480,
+        483,
+        487,
+        489,
+        493,
+        499
+      ]
+    },
+    {
+      "rep": 1,
+      "fold": 3,
+      "test": [
+        0,
+        2,
+        7,
+        15,
+        28,
+        33,
+        34,
+        37,
+        43,
+        64,
+        66,
+        67,
+        72,
+        74,
+        77,
+        93,
+        103,
+        107,
+        111,
+        112,
+        113,
+        117,
+        120,
+        121,
+        127,
+        128,
+        132,
+        137,
+        151,
+        162,
+        163,
+        164,
+        165,
+        168,
+        173,
+        177,
+        185,
+        186,
+        187,
+        191,
+        203,
+        206,
+        208,
+        212,
+        219,
+        227,
+        228,
+        232,
+        234,
+        236,
+        238,
+        239,
+        244,
+        253,
+        267,
+        272,
+        274,
+        281,
+        293,
+        310,
+        314,
+        318,
+        319,
+        320,
+        324,
+        326,
+        327,
+        332,
+        336,
+        345,
+        357,
+        358,
+        361,
+        370,
+        372,
+        373,
+        381,
+        382,
+        385,
+        387,
+        402,
+        407,
+        414,
+        418,
+        421,
+        424,
+        431,
+        442,
+        443,
+        446,
+        447,
+        449,
+        451,
+        460,
+        467,
+        472,
+        476,
+        488,
+        494,
+        498
+      ]
+    },
+    {
+      "rep": 1,
+      "fold": 4,
+      "test": [
+        3,
+        9,
+        14,
+        19,
+        24,
+        25,
+        47,
+        49,
+        52,
+        60,
+        61,
+        65,
+        73,
+        80,
+        83,
+        86,
+        88,
+        89,
+        98,
+        100,
+        102,
+        105,
+        110,
+        116,
+        126,
+        133,
+        134,
+        142,
+        145,
+        147,
+        156,
+        157,
+        158,
+        171,
+        174,
+        175,
+        182,
+        190,
+        196,
+        199,
+        202,
+        209,
+        216,
+        222,
+        223,
+        233,
+        240,
+        247,
+        257,
+        265,
+        276,
+        279,
+        280,
+        283,
+        284,
+        288,
+        291,
+        295,
+        296,
+        300,
+        305,
+        307,
+        309,
+        312,
+        323,
+        338,
+        339,
+        343,
+        351,
+        359,
+        360,
+        363,
+        367,
+        368,
+        374,
+        377,
+        383,
+        388,
+        396,
+        397,
+        401,
+        403,
+        410,
+        415,
+        420,
+        428,
+        433,
+        435,
+        452,
+        455,
+        457,
+        464,
+        466,
+        473,
+        475,
+        479,
+        482,
+        485,
+        490,
+        497
+      ]
+    }
+  ]
+}

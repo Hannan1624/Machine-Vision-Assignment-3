@@ -1,0 +1,6 @@
+data/
+*.pt
+__pycache__/
+*.pyc
+.venv/
+defect-inspection/results/inspect_*
