@@ -361,7 +361,24 @@ data/              datasets (not included, see section 2)
 
 ## Credits
 
-- Datasets: P. Bergmann et al., *"MVTec AD"*, CVPR 2019 (CC BY-NC-SA 4.0); Y. Zou et al., *"SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation"* (VisA), ECCV 2022. Licence CC BY 4.0.
-- PatchCore: K. Roth et al., *"Towards Total Recall in Industrial Anomaly Detection,"* CVPR 2022.
+Datasets (where we got them):
+- **MVTec AD** (transistor): P. Bergmann, M. Fauser, D. Sattlegger, C. Steger, *"MVTec AD: A comprehensive real-world
+  dataset for unsupervised anomaly detection,"* CVPR 2019. CC BY-NC-SA 4.0.
+  Downloaded from https://www.mvtec.com/company/research/datasets/mvtec-ad (transistor category).
+- **VisA** (PCB1 ultrasonic board, PCB3 infrared board): Y. Zou, J. Jeong, L. Pemula, D. Zhang, O. Dabeer,
+  *"SPot-the-Difference self-supervised pre-training for anomaly detection and segmentation,"* ECCV 2022. CC BY 4.0.
+  Downloaded from https://github.com/amazon-science/spot-diff (archive
+  `s3://amazon-visual-anomaly/VisA_20220922.tar`, also listed at https://registry.opendata.aws/visa).
+
+PatchCore and the network it uses:
+- K. Roth, L. Pemula, J. Zepeda, B. Schölkopf, T. Brox, P. Gehler, *"Towards total recall in industrial anomaly
+  detection,"* CVPR 2022 (PatchCore).
+- S. Zagoruyko, N. Komodakis, *"Wide residual networks,"* BMVC 2016 (the WideResNet-50 feature extractor).
+- J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, L. Fei-Fei, *"ImageNet: A large-scale hierarchical image database,"*
+  CVPR 2009 (the network's pretraining data; weights from torchvision, `IMAGENET1K_V1`).
+
+Other methods and software:
+- D. G. Lowe, *"Distinctive image features from scale-invariant keypoints,"* IJCV 2004 (SIFT);
+  M. A. Fischler, R. C. Bolles, *"Random sample consensus,"* Comm. ACM 1981 (RANSAC).
 - Libraries: OpenCV, scikit-image, scikit-learn, PyTorch/torchvision, NumPy, SciPy, Matplotlib, Flask.
 - AI assistance: list it in the report as the course outline requires.

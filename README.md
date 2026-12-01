@@ -45,10 +45,14 @@ Then open http://localhost:5000 and pick an object at the top. On Windows you ca
 
 The first time a board is inspected, PyTorch also downloads the pretrained WideResNet-50 weights (about 140 MB).
 
-## Datasets
+## Datasets and sources
 
-- VisA (both boards): Y. Zou et al., ECCV 2022, CC BY 4.0. https://github.com/amazon-science/spot-diff
-- MVTec AD (transistor): P. Bergmann et al., CVPR 2019, CC BY-NC-SA 4.0. https://www.mvtec.com/company/research/datasets/mvtec-ad
+- **VisA** (ultrasonic board PCB1, infrared board PCB3): Y. Zou et al., ECCV 2022, CC BY 4.0.
+  Downloaded from https://github.com/amazon-science/spot-diff (archive on AWS Open Data: https://registry.opendata.aws/visa)
+- **MVTec AD** (transistor): P. Bergmann et al., CVPR 2019, CC BY-NC-SA 4.0.
+  Downloaded from https://www.mvtec.com/company/research/datasets/mvtec-ad
+- **PatchCore**: K. Roth et al., CVPR 2022. Its feature extractor is WideResNet-50 (Zagoruyko and Komodakis, BMVC 2016)
+  pretrained on ImageNet (Deng et al., CVPR 2009), from torchvision.
 
 The photos in `defect-inspection/cache/` are resized copies of these datasets, used here for a non-commercial
-course project under the same licences.
+course project under the same licences. Full references are in `defect-inspection/README.md` (Credits).
