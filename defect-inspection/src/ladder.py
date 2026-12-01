@@ -36,8 +36,11 @@ def run_ladder(cfg, log=print, category="transistor"):
     splits = load_splits(cfg)
     if not splits or splits.get("method") != "cv":
         raise SystemExit("--ladder needs the cross-validation split: run `python main.py --train` first")
-    items, folds = splits["test"], splits["folds"]
+    items = splits["test"]
     idx = [i for i, it in enumerate(items) if it["category"] == category]
+    # the photo list holds every object: keep only this object's photos in each fold
+    mine = set(idx)
+    folds = [dict(f, test=[i for i in f["test"] if i in mine]) for f in splits["folds"]]
     insp = Inspector(cfg, category)
     if insp.parts is None:
         raise SystemExit(f"--ladder is for the part-based method: set parts.enabled for '{category}'")
@@ -48,6 +51,9 @@ def run_ladder(cfg, log=print, category="transistor"):
 
     # exact furthest good value of every measurement (to rebuild the tolerance bands for any tolerance)
     good, _ = scan_category(cfg["data_root"], category, cfg["categories"][category])
+    if not good:
+        raise SystemExit(f"--ladder needs the good training photos of '{category}' in {cfg['data_root']} "
+                         "(the full dataset, see README section 2); the cached test photos are not enough")
     log(f"Ladder [{category}]: measuring {len(good)} good training photos ...")
     vecs = [v for v in (pm._vector(pm.features(load_bgr(g, cfg["image_size"]))) for g in good)
             if len(v) == len(pm.stats)]
@@ -134,7 +140,8 @@ def run_ladder(cfg, log=print, category="transistor"):
     out["4_tuned_nested_svm"] = board(nested_svm, "SVM, C picked by inner CV on each fold's training photos")
 
     info = {"category": category, "tolerances": tols, "C": Cs,
-            "pf_by_tolerance_on_test": acc_t, "pf_by_C_on_test": acc_C, "tuned_on_test": {"tolerance": t_best, "C": C_best},
+            "pf_by_tolerance_on_test": acc_t, "pf_by_C_on_test": acc_C,
+            "tuned_on_test": {"tolerance": t_best, "C": C_best},
             "nested_choices": {"tolerance": chosen_t, "C": chosen_C}}
     res = {"info": info, "results": out}
     path = Path(cfg["results_dir"]) / f"ladder_{category}.json"
@@ -163,8 +170,10 @@ def _print(res, log):
         v = m["verdicts"]
         nb, ng = v["correct_reject"] + v["escaped"], v["correct_pass"] + v["wrongly_rejected"]
         log(f"{name:36} {labels:6} {chosen:16} {pct(v['accuracy']):>9} {v['correct_reject']:>4}/{nb:<3} "
-            f"{v['correct_pass']:>4}/{ng:<3} {pct(m['scores']['precision']):>9} {pct(m['scores']['found_and_named']):>8}")
+            f"{v['correct_pass']:>4}/{ng:<3} {pct(m['scores']['precision']):>9} "
+            f"{pct(m['scores']['found_and_named']):>8}")
     log("")
-    log("PASS/FAIL on test by tolerance: " + ", ".join(f"{t:.0%} -> {a:.1%}" for t, a in info["pf_by_tolerance_on_test"].items()))
+    by_tol = info["pf_by_tolerance_on_test"]
+    log("PASS/FAIL on test by tolerance: " + ", ".join(f"{t:.0%} -> {a:.1%}" for t, a in by_tol.items()))
     log("PASS/FAIL on test by SVM C:     " + ", ".join(f"{c:g} -> {a:.1%}" for c, a in info["pf_by_C_on_test"].items()))
     log(f"Nested choices per fold: tolerance {info['nested_choices']['tolerance']}, C {info['nested_choices']['C']}")

@@ -56,6 +56,12 @@ Object: **Infrared board (VisA PCB3)**. Needs the PCB3 photos in `data/visa_pcb3
 
 ## Without the app
 
+Quick check that everything works (sample photos of every object, compared with our results):
+
+```
+python main.py --selftest
+```
+
 ```
 python main.py --inspect samples/transistor/damaged_case_000.png --category transistor
 python main.py --evaluate

@@ -25,7 +25,8 @@ n = 0
 for it in load_splits(cfg)["test"]:
     if it["category"] != cat:
         continue
-    for key, interp, flag in (("path", cv2.INTER_AREA, cv2.IMREAD_COLOR), ("mask", cv2.INTER_NEAREST, cv2.IMREAD_GRAYSCALE)):
+    for key, interp, flag in (("path", cv2.INTER_AREA, cv2.IMREAD_COLOR),
+                              ("mask", cv2.INTER_NEAREST, cv2.IMREAD_GRAYSCALE)):
         if not it.get(key):
             continue
         src = Path(it[key])

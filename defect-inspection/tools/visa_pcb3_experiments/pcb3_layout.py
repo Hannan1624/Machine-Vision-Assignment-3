@@ -9,7 +9,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-PROJ = Path.cwd()
+PROJ = Path(__file__).resolve().parents[2]   # the project folder (with main.py)
 sys.path.insert(0, str(PROJ))
 OUT = Path(__file__).resolve().parent
 

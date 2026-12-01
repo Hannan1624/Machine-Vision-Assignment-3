@@ -27,11 +27,13 @@ UI_DIR = Path(__file__).parent / "webui"
 
 
 def _jpeg(img, quality=88):
+    """JPEG bytes of a BGR image."""
     ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, quality])
     return buf.tobytes()
 
 
 def _data_url(img):
+    """Image as a data: URL, so the page can show it without a second request."""
     return "data:image/jpeg;base64," + base64.b64encode(_jpeg(img)).decode()
 
 
@@ -39,6 +41,7 @@ class Engine:
     """Holds the inspectors and a small cache of inspection results (full results are big: every step image)."""
 
     def __init__(self, cfg, cache_size=40, use_all=False):
+        """cfg: the main config. Reads the test photo list and the optional versions (Method menu)."""
         self.cfg = cfg
         self.lock = threading.Lock()
         self.inspectors = {}
@@ -85,6 +88,7 @@ class Engine:
 
     # ------------------------------------------------------------ objects
     def objects(self):
+        """Every object for the menu: title, whether it is trained, its photos are here, its steps and versions."""
         root = self.cfg["data_root"]
         configured = list(self.cfg["categories"])
         out = []
@@ -107,7 +111,8 @@ class Engine:
                 vparts = bool((vc["categories"][cat].get("parts") or {}).get("enabled"))
                 versions.append({"key": key, "title": v.get("title", v["name"]), "default": key == cat,
                                  "steps": [{"name": n, "text": t} for n, t in (PARTS_STEPS if vparts else STEPS)]})
-            out.append({"name": cat, "title": (self.cfg["categories"].get(cat) or {}).get("title") or cat.replace("_", " ").title(), "usable": usable,
+            title = (self.cfg["categories"].get(cat) or {}).get("title") or cat.replace("_", " ").title()
+            out.append({"name": cat, "title": title, "usable": usable,
                         "versions": versions,
                         "local": any(Path(it["path"]).exists() for it in self.tests.get(cat, [])[:5]),
                         "trained": trained, "types": types, "n_test": len(self.tests.get(cat, [])),
@@ -115,6 +120,7 @@ class Engine:
         return out
 
     def thumbnail(self, cat):
+        """Small picture of a good part, for the object list."""
         sample = next(iter(list_images(category_root(self.cfg["data_root"], cat) / "train" / "good")), None)
         if sample is None:
             abort(404)
@@ -125,6 +131,7 @@ class Engine:
 
     # ------------------------------------------------------------ inspection
     def _inspector(self, key):
+        """The Inspector for an object or one of its versions ("transistor@v1_parts"), loaded once."""
         cat, cfg = self.resolve(key)
         if cat not in cfg["categories"]:
             abort(404, f"unknown object '{cat}'")
@@ -135,6 +142,7 @@ class Engine:
         return self.inspectors[key]
 
     def _run(self, key, cat, it):
+        """Inspect one photo and score it against its answer key. Results are cached (newest kept)."""
         with self.lock:
             if key in self.results:
                 self.results.move_to_end(key)
@@ -148,12 +156,14 @@ class Engine:
             return self.results[key]
 
     def photo(self, cat, i):
+        """Inspect test photo number i of an object."""
         items = self.tests.get(cat.partition("@")[0], [])
         if not 0 <= i < len(items):
             abort(404)
         return self._run((cat, f"t{i}"), cat, items[i])
 
     def upload(self, cat, data, filename):
+        """Inspect a photo uploaded from the page (no answer key)."""
         self.uploads += 1
         suffix = Path(filename or "image.png").suffix or ".png"
         path = Path(tempfile.gettempdir()) / f"defect_inspector_upload_{self.uploads}{suffix}"
@@ -163,6 +173,7 @@ class Engine:
         return pid, self._run((cat, pid), cat, it)
 
     def cached(self, cat, pid):
+        """A result that was already computed (for the step images), or compute it again."""
         key = (cat, pid)
         if key not in self.results:
             if pid.startswith("t") and pid[1:].isdigit():
@@ -172,6 +183,7 @@ class Engine:
 
     @staticmethod
     def describe(pid, it, res, score, show_key=False):
+        """Everything the page shows for one result: verdict, answer key, defect table and the image."""
         truth = it.get("true_class")
         should = None if truth is None else ("PASS" if truth == "good" else "FAIL")
         false_alarm = set(score["unmatched_pred"]) if score else set()     # same rule as the metrics
@@ -195,6 +207,7 @@ class Engine:
 
     # ------------------------------------------------------------ results table
     def summary(self):
+        """PASS/FAIL counts per object from the last --evaluate."""
         p = Path(self.cfg["results_dir"]) / "per_image.csv"
         if not (p.exists() and p.stat().st_size):
             return {"rows": []}
@@ -202,6 +215,7 @@ class Engine:
             rows = list(csv.DictReader(f))
 
         def stats(rs):
+            """Count right / wrong verdicts in a list of per_image rows."""
             bad = [r for r in rs if r["true_class"] != "good"]
             good = [r for r in rs if r["true_class"] == "good"]
             ok = lambda r: r["verdict_correct"] == "True"
@@ -232,6 +246,7 @@ class Engine:
             m, method = objs[cat], objs[cat].get("method", "classifier")
 
         def rows(part):
+            """The numbers shown in the train vs test table for one part of metrics.json."""
             s, v, sb = part["scores"], part["verdicts"], part["scoreboard"]
             bad = v["correct_reject"] + v["escaped"]
             return {
@@ -277,6 +292,7 @@ class Engine:
                 "folds": self.cfg["split"].get("folds"), "repeats": self.cfg["split"].get("repeats")}
 
     def _per_image(self):
+        """Rows of results/per_image.csv (one per test photo) from the last --evaluate."""
         p = Path(self.cfg["results_dir"]) / "per_image.csv"
         if not (p.exists() and p.stat().st_size):
             return []
@@ -328,30 +344,37 @@ class Engine:
 
 
 def create_app(cfg, use_all=False):
+    """The Flask app: the web page and the JSON endpoints it calls."""
     eng = Engine(cfg, use_all=use_all)
     app = Flask(__name__, static_folder=None)
 
     @app.get("/")
     def index():
+        """The web page."""
         return send_from_directory(UI_DIR, "index.html")
 
     @app.get("/api/objects")
     def objects():
+        """GET /api/objects"""
         return jsonify({"objects": eng.objects(), "steps": [{"name": n, "text": t} for n, t in STEPS]})
 
     @app.get("/api/thumb/<cat>")
     def thumb(cat):
+        """GET /api/thumb/<object>"""
         return Response(eng.thumbnail(cat), mimetype="image/jpeg")
 
     @app.get("/api/photos/<cat>")
     def photos(cat):
+        """GET /api/photos/<object>: the labelled test photos of an object."""
         return jsonify([{"i": i, "folder": it["folder"].replace("_", " "), "truth": it["true_class"],
-                         "name": Path(it["path"]).stem} for i, it in enumerate(eng.tests.get(cat.partition("@")[0], []))])
+                         "name": Path(it["path"]).stem}
+                        for i, it in enumerate(eng.tests.get(cat.partition("@")[0], []))])
 
     @app.get("/api/inspect/<cat>/<int:i>")
     def inspect(cat, i):
         # ?key=1 draws the answer key (solid green boxes); the default image shows only what the program found
         # Each of us only has our own object's photos and PatchCore bank: say so instead of crashing.
+        """GET /api/inspect/<object>/<i>: run photo i (?key=1 draws the answer key)."""
         items = eng.tests.get(cat.partition("@")[0], [])
         if 0 <= i < len(items) and not Path(items[i]["path"]).exists():
             return jsonify({"error": f"{cat}: this photo is not on this computer ({items[i]['path']}). "
@@ -367,6 +390,7 @@ def create_app(cfg, use_all=False):
 
     @app.post("/api/upload/<cat>")
     def upload(cat):
+        """POST /api/upload/<object>: inspect an uploaded photo."""
         f = request.files.get("file")
         if f is None:
             abort(400, "no file")
@@ -375,6 +399,7 @@ def create_app(cfg, use_all=False):
 
     @app.get("/api/step/<cat>/<pid>/<int:s>")
     def step(cat, pid, s):
+        """GET /api/step/<object>/<id>/<step>: image after one pipeline step."""
         if not 1 <= s <= len(STEPS):
             abort(404)
         _, res, _ = eng.cached(cat, pid)
@@ -382,14 +407,17 @@ def create_app(cfg, use_all=False):
 
     @app.get("/api/summary")
     def summary():
+        """GET /api/summary"""
         return jsonify(eng.summary())
 
     @app.get("/api/metrics")
     def metrics():
+        """GET /api/metrics?object=...: train vs test numbers for the Metrics tab."""
         return jsonify(eng.metrics(request.args.get("object")))
 
     @app.get("/api/chart/<name>.png")
     def chart(name):
+        """GET /api/chart/<name>.png?object=...: bar chart for the Metrics tab."""
         return Response(eng.chart(name, request.args.get("object")), mimetype="image/png",
                         headers={"Cache-Control": "no-store"})
 
@@ -397,12 +425,14 @@ def create_app(cfg, use_all=False):
     @app.errorhandler(404)
     @app.errorhandler(400)
     def error(e):
+        """Errors as JSON, so the page can show the message."""
         return jsonify({"error": e.description}), e.code
 
     return app
 
 
 def run_web(cfg, category=None, port=5000, open_browser=True, use_all=False):
+    """Start the app (python main.py --gui) and open it in the browser."""
     app = create_app(cfg, use_all)
     url = f"http://127.0.0.1:{port}/" + (f"#{category}" if category else "")
     print(f"Defect Inspector running at {url}   (Ctrl+C to stop)")

@@ -40,6 +40,8 @@ def main():
     ap.add_argument("--gui", action="store_true", help="open the app in your browser (Inspect + Metrics tabs)")
     ap.add_argument("--ladder", action="store_true",
                     help="part-based method: unseen vs seen vs tuned-on-test vs nested-tuned (needs --category)")
+    ap.add_argument("--selftest", action="store_true",
+                    help="quick check: inspect the sample photos of every object and compare with our results")
     ap.add_argument("--port", type=int, default=5000, help="port for the browser app (default 5000)")
     ap.add_argument("--inspect", metavar="IMAGE", help="inspect a single image")
     ap.add_argument("--category", help="category for --inspect / --gui / --train (visa_pcb1)")
@@ -48,7 +50,7 @@ def main():
     args = ap.parse_args()
     cfg = load_config(args.config, args.data)
 
-    if not (args.train or args.evaluate or args.gui or args.inspect or args.ladder):
+    if not (args.train or args.evaluate or args.gui or args.inspect or args.ladder or args.selftest):
         ap.print_help()
         return 0
     if args.train:
@@ -60,6 +62,9 @@ def main():
     if args.ladder:
         from src.ladder import run_ladder
         run_ladder(cfg, category=args.category or "transistor")
+    if args.selftest:
+        from src.selftest import run_selftest
+        run_selftest(cfg)
     if args.inspect:
         inspect_one(cfg, args.inspect, args.category)
     if args.gui:

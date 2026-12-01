@@ -4,7 +4,7 @@ import pickle
 import sys
 from pathlib import Path
 
-PROJ = Path.cwd()
+PROJ = Path(__file__).resolve().parents[2]   # the project folder (with main.py)
 sys.path.insert(0, str(PROJ))
 HERE = Path(__file__).resolve().parent
 from main import load_config                                   # noqa: E402

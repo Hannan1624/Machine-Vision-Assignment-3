@@ -1,4 +1,4 @@
-"""Draw proposed PCB3 presence boxes on the golden template (2x zoom). Run from defect-inspection/."""
+"""Draw proposed PCB3 presence boxes on the golden template (2x zoom). Can be run from any folder."""
 import sys
 from pathlib import Path
 
@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 
 OUT = Path(__file__).resolve().parent
-t = np.load(Path.cwd() / "models" / "visa_pcb3" / "template.npz")
+t = np.load(Path(__file__).resolve().parents[2] / "models" / "visa_pcb3" / "template.npz")
 tpl = np.clip(t["mean"], 0, 255).astype(np.uint8)
 
 BOXES = {

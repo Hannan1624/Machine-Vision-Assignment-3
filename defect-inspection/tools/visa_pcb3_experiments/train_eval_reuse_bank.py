@@ -4,7 +4,7 @@ Everything else is the project's own run_train / run_evaluate. Run from defect-i
 import sys
 from pathlib import Path
 
-PROJ = Path.cwd()
+PROJ = Path(__file__).resolve().parents[2]   # the project folder (with main.py)
 sys.path.insert(0, str(PROJ))
 from main import load_config               # noqa: E402
 import src.train as train                   # noqa: E402

@@ -120,6 +120,16 @@ for the objects it did run to `results/figures/<object>/`, so the top-level char
 Each object always gets the same folds (they are made per object with a fixed seed), so the numbers in the report
 can be reproduced by each owner on their own computer.
 
+To check that everything works on a new computer (about 5 s for the transistor, 10 s per board):
+
+```bash
+python main.py --selftest
+```
+
+It inspects the sample photos of every object and checks that each verdict matches our recorded results
+(`results/per_image.csv`). `samples/transistor/good_044.png` is one of the 4 good transistors our method wrongly
+rejects, so it is listed as a known failure (useful to show in the demo).
+
 To inspect a single photo from the command line (sample photos are in `samples/<object>/`):
 
 ```bash
