@@ -15,9 +15,17 @@ and reports each defect's type, position and size in mm.
 |---|---|
 | [`demo/`](demo/) | **Start here for the demo**: how to run the app and what to show, with screenshots |
 | [`defect-inspection/`](defect-inspection/) | The program (`main.py`), trained models, results and test photos. Full instructions in its [README](defect-inspection/README.md) |
-| [`report/`](report/) | The report (PDF) and its LaTeX source |
+| [`report/`](report/) | The final report ([PDF](report/Final_Report_Machine_Vision_Assignment_3_Group_4.pdf)), plus the LaTeX source and figures of an earlier draft |
+| [`submission/`](submission/) | The code zip we submitted on Canvas (same program as `defect-inspection/`) |
+| [`Group4_install_and_run.bat`](Group4_install_and_run.bat) | Windows: download, set up and start everything with one double-click |
 
 ## Quick start
+
+**Windows, one click:** download [`Group4_install_and_run.bat`](Group4_install_and_run.bat) and double-click it.
+It downloads this project into `%USERPROFILE%\Group4`, installs the Python packages (needs Python 3.10+,
+10 to 20 minutes the first time), asks whether to download the board files, runs a quick check and starts the app.
+
+**Any system:**
 
 ```
 git clone https://github.com/Hannan1624/Machine-Vision-Assignment-3.git
