@@ -221,17 +221,27 @@ function move(d) {
   inspect();
 }
 
+let lastRequest = 0;      // only the newest Inspect request may update the page
+
 async function inspect() {
   const i = document.getElementById("photoList").value;
+  const me = ++lastRequest;
   tried = true;
   document.getElementById("status").textContent = "running...";
   let r;
   try {
-    const resp = await fetch(`/api/inspect/${cat}/${i}` + (document.getElementById("showKey").checked ? "?key=1" : ""));
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 90000);
+    const resp = await fetch(`/api/inspect/${cat}/${i}` + (document.getElementById("showKey").checked ? "?key=1" : ""),
+                             {signal: stop.signal});
     r = await resp.json();
+    clearTimeout(timer);
   } catch (e) {
-    r = {error: "The server did not answer (" + e + "). Check the terminal window where the app is running."};
+    r = {error: e.name == "AbortError"
+      ? "No answer after 90 s. Check the terminal window where the app is running, then click Inspect again."
+      : "The server did not answer (" + e + "). Check the terminal window where the app is running."};
   }
+  if (me != lastRequest) return;          // a newer request was started (method or photo changed): ignore this one
   document.getElementById("status").textContent = "";
   if (r.error) { document.getElementById("result").textContent = r.error; return; }
   current = r;
