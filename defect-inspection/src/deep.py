@@ -1,5 +1,8 @@
 """Step 5 (detect.method: patchcore): learned-feature anomaly map instead of |image - golden|.
 
+Course link: a pretrained neural network used only to extract features, as Lecture 14 suggests for small
+datasets (we have 200 good photos per board, far too few to train a CNN), with a nearest-neighbour score (L13).
+
 PatchCore idea (Roth et al., "Towards Total Recall in Industrial Anomaly Detection", CVPR 2022):
   * A CNN pretrained on ImageNet (WideResNet-50, torchvision) is used ONLY as a fixed feature extractor.
     Nothing is trained on our data - no labels, no back-propagation.

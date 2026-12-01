@@ -1,4 +1,4 @@
-"""k-fold cross-validation over ALL labelled images (split.method: cv).
+"""k-fold cross-validation over ALL labelled images (split.method: cv, Lecture 13).
 
 Why: with only 100 bad photos, one fixed test split holds ~15 of them, so one photo moves a score by ~7%.
 In k-fold cross-validation every photo is a TEST photo once per repeat: the step-9 classifier is trained on

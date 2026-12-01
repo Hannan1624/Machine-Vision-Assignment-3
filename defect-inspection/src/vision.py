@@ -4,9 +4,11 @@
 2 contrast stretch / histogram equalization (Lecture 3)
 3 median filter           (Lecture 4)
 4 SIFT + RANSAC alignment (Lectures 10, 12)
-5 subtraction             (Lecture 2)  + optional Canny edge comparison (distance transform)
-                                       + optional presence/absence check of known components (NCC)
-6 hysteresis thresholding (Lecture 4)  + missing / extra edge pixels OR-ed in
+5 subtraction from the golden template (Lecture 2; the template is a background model, Lecture 16)
+                                       + optional Canny edge comparison (Lecture 6, distance transform)
+                                       + optional presence/absence check of known components
+                                         (template matching with normalised cross-correlation, Lectures 9, 16)
+6 threshold, optional hysteresis (Lectures 3, 6) + missing / extra edge pixels OR-ed in
 7 opening / closing       (Lecture 6)
 """
 import cv2

@@ -3,18 +3,22 @@
 Instead of comparing every pixel with a golden image (which fails here: the perforated board behind the
 transistor shifts from photo to photo), the transistor is split into its PARTS and each part is MEASURED:
 
-  A. Foreground / background split (segmentation, colour spaces)
+Course topics used: thresholding (L3), morphology, skeleton and hysteresis (L6), background subtraction (L2, L16),
+PCA line fit (L13). Lab colour and connected components are beyond the lectures (OpenCV / SciPy).
+
+  A. Foreground / background split (segmentation, colour spaces, threshold L3)
        The board is orange copper (saturated colour); the body is black and the leads are silver (no colour).
        Lab colour space: chroma = distance from grey = sqrt((a-128)^2 + (b-128)^2).
        foreground = low chroma.  Holes and strip gaps are also colourless but DARK and small / thin.
-  B. Parts (morphology + connected components)
+  B. Parts (morphology L6 + connected components)
        body  = colourless, opened with a 61x61 square (removes holes, gaps and leads, keeps the big block;
                glare stripes on the body are colourless too, so they stay part of it)
        leads = colourless + brighter than a hole, starting at the body and reaching at least 30 px away;
                one connected component per lead
-  C. Measurements (shape analysis)
+  C. Measurements (shape analysis: skeleton L6, PCA line fit L13)
        body : centre, angle and size (minAreaRect), solidity (area / convex hull), surface vs a body template
-              after DIMMING THE GLARE (each column's median brightness is subtracted, see deglare())
+              after DIMMING THE GLARE (each column's median brightness is subtracted, see deglare(); this is
+              background estimation + subtraction, L2 / L16)
        leads: count, which side of the body, length along the skeleton, width, direction, bend angle
               (line fits to the top and bottom part of the skeleton), how dark it is just past the tip
               (a good lead ends in a hole). Bend angle and 'ends in a hole' are measured and reported but
@@ -128,6 +132,8 @@ def measure_lead(mask, body, dark):
 
 
 def body_measure(body):
+    """Body shape from its outline: centre, angle of the long side (-45..45 deg), area, solidity
+    (area / convex hull area), fill (area / rotated box area) and the box width and height, all in px."""
     cnts, _ = cv2.findContours(body.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     c = max(cnts, key=cv2.contourArea)
     (cx, cy), (w, h), ang = cv2.minAreaRect(c)
@@ -168,6 +174,8 @@ def crop_at(img, cy, cx, h, w):
 
 # ------------------------------------------------------------------ D + E: the model
 class PartModel:
+    """The part-based model of one object. fit() learns a normal range for every measurement from good photos;
+    inspect() measures a new photo and names the parts that fall outside their range."""
     BODY_FEATURES = ["cx", "cy", "angle", "area", "solidity", "fill", "width", "height"]
     LEAD_FEATURES = ["root_dx", "length", "width", "tip_dx", "direction"]   # stable on good transistors
     FLOOR = {"cx": 2.0, "cy": 2.0, "angle": 1.0, "area": 400.0, "solidity": 0.005, "fill": 0.005,
@@ -175,6 +183,7 @@ class PartModel:
              "tip_dy": 3.0, "direction": 2.0, "bend": 3.0, "hole": 0.05}
 
     def __init__(self, cfg):
+        """cfg: the full config; only the parts: section is used here."""
         self.p = cfg["parts"]
         self.mm = None
         self.stats = {}            # feature -> (median, spread)
@@ -186,6 +195,8 @@ class PartModel:
 
     # -------------------------------------------------------------- per-image measurements
     def features(self, bgr):
+        """Segment one photo (step A) and measure the body and each lead (step C). Leads are sorted left to
+        right; if most of them come out of the top of the body, the part is upside down (misplaced)."""
         seg = segment(bgr, self.p)
         f = {"body_found": bool(seg["body"].any()), "seg": seg}
         if not f["body_found"]:
@@ -205,6 +216,7 @@ class PartModel:
         return f
 
     def _lead_slot(self, ld):
+        """Which of the 3 lead positions (left, middle, right) this lead is closest to."""
         return int(np.argmin([abs(ld["root_dx"] - self.stats[f"lead{s}_root_dx"][0]) for s in range(N_LEADS)]))
 
     def _vector(self, f):
@@ -221,11 +233,14 @@ class PartModel:
         return v
 
     def _z(self, name, x):
+        """How many spreads (robust std) a measurement is from the good-part median."""
         med, sd = self.stats[name]
         return (x - med) / sd
 
     # -------------------------------------------------------------- Phase A: learn from good photos
     def fit(self, bgrs, mm_per_px, log=print):
+        """Phase A: learn from GOOD photos only. For each measurement: median and MAD spread (step D), the
+        tolerance band, the body surface template and the expected position of each lead."""
         self.mm = mm_per_px
         feats = [self.features(b) for b in bgrs]
         ok = [f for f in feats if f["body_found"] and len(f["leads"]) == N_LEADS and f["leads_below"]]
@@ -252,6 +267,7 @@ class PartModel:
         stack = np.stack([self._window(f)[0] for f in ok])
 
         def template(S):
+            """Per-pixel median and MAD spread of a stack of body windows (spread has a floor)."""
             med = np.median(S, 0)
             return med, np.maximum(np.median(np.abs(S - med), 0) * 1.4826, self.p["surface_min_std"])
         # the area limit is measured on good photos that were NOT in the template (two halves, swapped), so it
@@ -292,6 +308,8 @@ class PartModel:
         return deglare(win, bm), bm, corner
 
     def _surface_blobs(self, f):
+        """Compare the de-glared body with the body template (|I - mean| / std > surface_k, then a 3x3
+        opening). Returns the largest changed region (full-image mask) and its area in px."""
         win, bm, (y0, x0) = self._window(f)
         e = int(self.p["surface_erode_px"])
         inside = cv2.erode((bm & self.body_mask).astype(np.uint8), np.ones((2 * e + 1, 2 * e + 1), np.uint8)) > 0
@@ -310,6 +328,8 @@ class PartModel:
         return full, big
 
     def _expected_lead(self, f, s):
+        """Where lead slot s should be in this photo (the learned lead mask placed under the body). Used to
+        show a missing lead's position."""
         LH, LW = self.p["lead_window"]
         cy = f["body_cy"] + LH // 2 - self.p["lead_window_above"]
         y0, x0 = int(round(cy)) - LH // 2, int(round(f["body_cx"])) - LW // 2
@@ -322,10 +342,12 @@ class PartModel:
 
     # -------------------------------------------------------------- Phase B: inspect one photo
     def _range(self, name):
+        """Normal range (low, high) of a measurement, in its own units."""
         med, sd = self.stats[name]
         return med - self.limit[name] * sd, med + self.limit[name] * sd
 
     def _bad(self, name, x):
+        """True if the value is outside the tolerance band."""
         return abs(self._z(name, x)) > self.limit[name]
 
     def _why(self, name, x, **_):
@@ -415,6 +437,7 @@ class PartModel:
 
     # -------------------------------------------------------------- save / load
     def save(self, path):
+        """Save everything learned by fit() to one .npz file (models/<object>/parts.npz)."""
         np.savez_compressed(path, stats_names=np.array(list(self.stats), dtype=str),
                             stats=np.array(list(self.stats.values()), np.float64), mm=self.mm,
                             limit=np.array([self.limit[n] for n in self.stats], np.float64),
@@ -423,6 +446,7 @@ class PartModel:
                             lead_slots=self.lead_slots)
 
     def load(self, path):
+        """Load what save() wrote."""
         d = np.load(path)
         self.stats = {str(n): tuple(v) for n, v in zip(d["stats_names"], d["stats"])}
         self.limit = {n: float(v) for n, v in zip(self.stats, d["limit"])}
@@ -484,6 +508,7 @@ class ImageClassifier:
     part furthest outside its normal range."""
 
     def __init__(self, C=1.0):
+        """C: SVM softness (same value as the boards' SVM). Features are standardised first."""
         from sklearn.pipeline import Pipeline
         from sklearn.preprocessing import StandardScaler
         from sklearn.svm import SVC
@@ -491,14 +516,17 @@ class ImageClassifier:
                                ("svm", SVC(C=C, gamma="scale", class_weight="balanced"))])
 
     def fit(self, X, y):
+        """X: one row of measurements per photo, y: 'good' or the defect type."""
         self.model.fit(X, y)
         self.classes_ = self.model.classes_
         return self
 
     def predict_one(self, info):
+        """Class of one photo ('good' or a defect type)."""
         return str(self.model.predict(info["x"][None])[0])
 
     def report(self, info, mm):
+        """Turn the SVM's answer into reported defects (see the class docstring for where they are placed)."""
         cls = self.predict_one(info)
         if cls == "good":
             return []

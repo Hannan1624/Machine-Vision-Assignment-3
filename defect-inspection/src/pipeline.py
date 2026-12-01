@@ -1,4 +1,15 @@
-"""The full inspection (steps 1-10) for one image, plus building the golden template (Phase A)."""
+"""The full inspection (steps 1-10) for one image, plus building the golden template (Phase A).
+
+Steps and the lectures they come from:
+  1-3  grey, contrast stretch, median filter            vision.py (Lectures 2, 3, 4)
+  4    SIFT + RANSAC alignment                          vision.py (Lectures 10, 12)
+  5    subtraction from the golden template (mean and spread of the good parts = background model, L2, L16),
+       PatchCore map (deep.py, pretrained CNN as a feature extractor, L14) and presence check (NCC, L9, L16)
+  6-7  threshold and morphology                         vision.py (Lectures 3, 6)
+  8    measure each blob                                measure.py (Lecture 6)
+  9-10 name the blobs with an SVM, PASS/FAIL            classify.py (Lecture 13)
+For the transistor, steps 6-9 are replaced by the part-based method in parts.py (parts.enabled).
+"""
 import random
 import time
 from pathlib import Path
@@ -16,6 +27,7 @@ from .measure import _region_to_blob, blobs_from_mask, group_fragments, measure_
 
 
 def category_dir(cfg, category):
+    """Folder with one object's trained files (models/<object>/)."""
     return Path(cfg["models_dir"]) / category
 
 
@@ -228,7 +240,7 @@ class Inspector:
         look = vision.inner_valid(prep["valid"], d["border_margin_px"])
         if self.method == "patchcore":                              # deep map only
             raw = np.zeros(look.shape, np.uint8)
-        else:                                                       # step 6a: classical threshold
+        else:                                                       # step 6a: |I - mean| > k*std (L3)
             raw = vision.threshold(prep["diff"], self.std, look, p["k_sigma"], d["abs_min_diff"],
                                    p.get("hysteresis_low", d["hysteresis_low"]))
         pcm = self.pc_mask(prep, p)

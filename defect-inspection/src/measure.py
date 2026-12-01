@@ -1,4 +1,4 @@
-"""Step 8: split the mask into blobs and measure each one.
+"""Step 8: split the mask into blobs and measure each one (connected components, skeleton length: Lecture 6).
 
 Each blob becomes a dict with its size (for the report and the PASS/FAIL spec)
 and its shape (the feature vector used by kNN in step 9).
