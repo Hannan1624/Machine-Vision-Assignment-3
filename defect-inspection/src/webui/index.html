@@ -88,43 +88,40 @@
 <!-- ======================= TAB 2: METRICS ======================= -->
 <div class="page" id="page2" style="display:none">
   <div class="box">
-    <h3>Test setup</h3>
     <div id="method" class="note"></div>
   </div>
 
   <div class="row">
     <div class="box">
-      <h3>Training vs test accuracy</h3>
+      <h3>Results</h3>
       <table id="ttTable"></table>
-      <div class="note">Gap = train - test</div>
     </div>
     <div class="box">
-      <h3>PASS/FAIL confusion matrix (test)</h3>
+      <h3>PASS/FAIL (test)</h3>
       <table id="cmTable"></table>
-      <br>
-      <table id="cmStats"></table>
     </div>
-  </div>
-
-  <div class="box">
-    <img class="chart" src="" id="chart1" alt="train vs test chart">
   </div>
 
   <div class="row">
     <div class="box">
-      <h3>Per defect type (test)</h3>
+      <h3>Defects found by type (test)</h3>
       <table id="typeTable"></table>
     </div>
     <div class="box">
-      <h3>Naming confusion matrix (test, repeat 1)</h3>
-      <table id="nameTable"></table>
-      <div class="note">rows = true type, columns = predicted</div>
+      <img src="" id="chart2" alt="found by type" style="width:520px; max-width:100%">
     </div>
   </div>
 
-  <div class="box">
-    <img class="chart" src="" id="chart2" alt="per type chart">
-  </div>
+  <details class="box">
+    <summary>More details</summary>
+    <br>
+    <table id="cmStats"></table>
+    <h3>Naming (test, repeat 1)</h3>
+    <table id="nameTable"></table>
+    <div class="note">rows = true type, columns = predicted</div>
+    <br>
+    <img class="chart" src="" id="chart1" alt="train vs test">
+  </details>
 </div>
 
 <script>
@@ -285,43 +282,37 @@ async function loadMetrics() {
 
   const rows = [
     ["PASS/FAIL accuracy", "pf_accuracy"],
-    ["Bad parts rejected (recall)", "bad_rejected"],
+    ["Bad parts rejected", "bad_rejected"],
     ["Good parts rejected", "good_wrongly_rejected"],
-    ["Defect detection rate", "detection_rate"],
-    ["Precision", "precision"],
-    ["F1 score", "f1"],
+    ["Defects found", "detection_rate"],
     ["Found and named right", "found_and_named"],
-    ["Naming accuracy (of found)", "naming_accuracy"],
-    ["Blob classifier accuracy", "blob_accuracy"],
   ];
-  let h = "<tr><th class='l'>Metric</th><th>Train</th><th>Test</th><th>Gap</th></tr>";
+  let h = "<tr><th class='l'></th><th>Train</th><th>Test</th></tr>";
   for (const [label, k] of rows) {
-    const gap = tr[k] != null && te[k] != null ? ((tr[k] - te[k]) * 100).toFixed(1) : "-";
-    h += `<tr><td class="l">${label}</td><td>${pct(tr[k])}</td><td><b>${pct(te[k])}</b></td><td>${gap}</td></tr>`;
+    h += `<tr><td class="l">${label}</td><td>${pct(tr[k])}</td><td><b>${pct(te[k])}</b></td></tr>`;
   }
   document.getElementById("ttTable").innerHTML = h;
 
   const v = te.verdicts;
   document.getElementById("cmTable").innerHTML = `
-    <tr><th></th><th>Predicted PASS</th><th>Predicted FAIL</th></tr>
-    <tr><th>Actually good</th><td class="good">${v.correct_pass} (TN)</td><td class="bad">${v.wrongly_rejected} (FP)</td></tr>
-    <tr><th>Actually bad</th><td class="bad">${v.escaped} (FN)</td><td class="good">${v.correct_reject} (TP)</td></tr>`;
+    <tr><th></th><th>Our PASS</th><th>Our FAIL</th></tr>
+    <tr><th>Good part</th><td class="good">${v.correct_pass}</td><td class="bad">${v.wrongly_rejected}</td></tr>
+    <tr><th>Bad part</th><td class="bad">${v.escaped}</td><td class="good">${v.correct_reject}</td></tr>`;
   const TP = v.correct_reject, FP = v.wrongly_rejected, FN = v.escaped, TN = v.correct_pass;
   const P = TP / (TP + FP), R = TP / (TP + FN);
   document.getElementById("cmStats").innerHTML = `
-    <tr><td class="l">Accuracy (TP+TN)/N</td><td>${pct((TP + TN) / (TP + TN + FP + FN))}</td></tr>
-    <tr><td class="l">Precision TP/(TP+FP)</td><td>${pct(P)}</td></tr>
-    <tr><td class="l">Recall TP/(TP+FN)</td><td>${pct(R)}</td></tr>
-    <tr><td class="l">F1</td><td>${pct(2 * P * R / (P + R))}</td></tr>`;
+    <tr><th class="l">Test</th><th></th></tr>
+    <tr><td class="l">Precision (reported defects that were real)</td><td>${pct(te.precision)}</td></tr>
+    <tr><td class="l">Naming accuracy (of defects found)</td><td>${pct(te.naming_accuracy)}</td></tr>
+    <tr><td class="l">Reject precision TP/(TP+FP)</td><td>${pct(P)}</td></tr>
+    <tr><td class="l">Reject recall TP/(TP+FN)</td><td>${pct(R)}</td></tr>`;
 
-  h = "<tr><th class='l'>Type</th><th>Real</th><th>Found</th><th>Named right</th><th>Detection (train)</th><th>Detection (test)</th><th>Found+named (test)</th></tr>";
+  h = "<tr><th class='l'>Type</th><th>Real</th><th>Found</th><th>Found %</th></tr>";
   for (const [t, p] of Object.entries(te.per_type)) {
-    h += `<tr><td class="l">${t}</td><td>${p.real}</td><td>${p.caught}</td><td>${p.right_name}</td>
-      <td>${pct(tr.per_type[t].detection_rate)}</td><td><b>${pct(p.detection_rate)}</b></td><td>${pct(p.found_and_named)}</td></tr>`;
+    h += `<tr><td class="l">${t}</td><td>${p.real}</td><td>${p.caught}</td><td><b>${pct(p.detection_rate)}</b></td></tr>`;
   }
   const sb = te.scoreboard;
-  h += `<tr><th class="l">Total</th><th>${sb.real}</th><th>${sb.caught}</th><th>${sb.caught - sb.wrong_name}</th>
-    <th>${pct(tr.detection_rate)}</th><th>${pct(te.detection_rate)}</th><th>${pct(te.found_and_named)}</th></tr>`;
+  h += `<tr><th class="l">Total</th><th>${sb.real}</th><th>${sb.caught}</th><th>${pct(te.detection_rate)}</th></tr>`;
   document.getElementById("typeTable").innerHTML = h;
 
   const names = m.types.filter(t => t != "combined");
